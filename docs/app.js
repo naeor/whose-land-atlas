@@ -300,7 +300,8 @@
       const [sx, sy] = S(g.x, g.y);
       if (g.kind === "top") { g.t.setAttribute("x", sx.toFixed(1)); g.t.setAttribute("y", (sy - 9).toFixed(1)); }
       else { g.t.setAttribute("x", (sx - 8).toFixed(1)); g.t.setAttribute("y", (sy + 3.5).toFixed(1)); }
-      g.t.style.display = sx < 0 || sx > W || sy < 0 || sy > H ? "none" : "";
+      const underTools = g.kind === "top" && sx > W - 70 && sy < 200; // keep clear of the zoom toolbar
+      g.t.style.display = sx < 0 || sx > W || sy < 0 || sy > H || underTools ? "none" : "";
     }
     for (const c of crosses) {
       const [sx, sy] = S(c.x, c.y);
