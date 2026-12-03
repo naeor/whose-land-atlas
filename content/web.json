@@ -7,6 +7,8 @@
       "lede": "After the Seven Years’ War, George III closed the land beyond the Appalachian watershed to colonial surveys and purchases.",
       "meaning": "The Proclamation of 7 October 1763 barred colonial governors from granting land west of the sources of the rivers that flow to the Atlantic. It reserved that land “for the use of the said Indians” — under British sovereignty, and “for the present.”",
       "drawn": "Only a southern stretch of the line falls inside this map. Its route is approximate, taken from Daniel Paterson’s map of British army posts, which marks the interior “Lands Reserved for the Indians.”",
+      "historians": "Historians read the Proclamation in different ways. Colin Calloway stresses that it recognized Native rights to unceded land, rights that could be given up only to the Crown in public council. Melanie Newton calls it “Janus-faced”: the same document that marked out an Indigenous zone in North America opened Caribbean islands to dispossession and slavery (Newton, 243–45).",
+      "historiansCite": ["H1"],
       "evidence": ["P6", "P1"]
     },
     "B": {
@@ -59,8 +61,8 @@
     "A+B": {
       "question": "What changed between 1763 and 1783?",
       "observation": "The 1763 restriction starts at the mountains; the 1783 border runs to the Mississippi and through the Great Lakes.",
-      "interpretation": "In 1763 Britain told its colonists to stay east of the mountains. Twenty years later Britain accepted a U.S. border that took in the whole interior, in a treaty no Native nation signed.",
-      "sources": ["P6", "P1", "P2"]
+      "interpretation": "In 1763 Britain told its colonists to stay east of the mountains. Twenty years later Britain accepted a U.S. border that took in the whole interior, in a treaty no Native nation signed. Historians still disagree over whether the 1763 reserve protected Native land or mapped it for empire (Newton, 242–45).",
+      "sources": ["P6", "P1", "P2", "H1"]
     },
     "B+C": {
       "question": "What did Congress plan inside the new border?",
@@ -149,6 +151,14 @@
       "date": "7 October 1763",
       "holding": "Transcription: Avalon Project, Yale Law School",
       "links": [["Avalon Project", "https://avalon.law.yale.edu/18th_century/proc1763.asp"]]
+    },
+    "H1": {
+      "kind": "scholarship",
+      "cite": "Melanie J. Newton, “Counterpoints of Conquest: The Royal Proclamation of 1763, the Lesser Antilles, and the Ethnocartography of Genocide,” <em>William and Mary Quarterly</em> 79, no. 2 (2022): 241–82, esp. 241–45. Calloway is quoted at 243, from Colin G. Calloway, <em>The Scratch of a Pen: 1763 and the Transformation of North America</em> (Oxford, 2006), 97.",
+      "short": "Newton, “Counterpoints of Conquest,” 2022",
+      "date": "2022",
+      "holding": "William and Mary Quarterly 79, no. 2",
+      "links": [["DOI", "https://doi.org/10.1353/wmq.2022.0022"]]
     },
     "G1": {
       "kind": "modern",

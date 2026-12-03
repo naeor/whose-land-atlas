@@ -121,6 +121,8 @@ const layers = layersMeta.map((L) => {
     lede: w.lede,
     meaning: w.meaning,
     drawn: w.drawn,
+    historians: w.historians || null,
+    historiansCite: w.historiansCite || [],
     evidence: w.evidence || L.evidence_ids,
     style: L.monochrome_style,
     regions,
@@ -148,12 +150,12 @@ const combinations = combos.map((c) => {
 
 // Which layers each source supports.
 const usedBy = {};
-for (const L of layers) for (const s of L.evidence) (usedBy[s] ||= []).push(L.id);
+for (const L of layers) for (const s of [...L.evidence, ...L.historiansCite]) (usedBy[s] ||= []).push(L.id);
 usedBy.G1 = ["base"];
 for (const id of Object.keys(sources)) if (!web.sources[id]) throw new Error(`source ${id} has no web citation`);
 const sourceList = Object.entries(web.sources).map(([id, s]) => ({ id, ...s, layers: usedBy[id] || [] }));
 const known = new Set(sourceList.map((s) => s.id));
-for (const id of [...layers.flatMap((l) => l.evidence), ...combinations.flatMap((c) => c.sources)]) if (!known.has(id)) throw new Error(`unknown source ${id}`);
+for (const id of [...layers.flatMap((l) => [...l.evidence, ...l.historiansCite]), ...combinations.flatMap((c) => c.sources)]) if (!known.has(id)) throw new Error(`unknown source ${id}`);
 
 const atlas = {
   title: "Whose Land?",

@@ -703,7 +703,7 @@
     return `<li class="src${feat ? " feat" : ""}"><span class="sid">${id}</span><div><p class="st">${esc(s.short)}</p><p class="sm">${esc(kindLabel[s.kind])} · ${esc(s.holding)}</p></div><a class="go" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${id} at ${esc(host(url))} (new tab)">${ICON_EXT}</a></li>`;
   };
   const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
-  const kindLabel = { primary: "Primary source", later: "Later map", modern: "Modern data" };
+  const kindLabel = { primary: "Primary source", scholarship: "Modern scholarship", later: "Later map", modern: "Modern data" };
   const layerKind = { A: "Royal proclamation", B: "Peace treaty", C: "Congressional resolution", D: "Treaty cession", E: "Treaty tracts", F: "Speeches" };
   const back = (label = "Back to reading") => `<button type="button" class="crumb" data-back>${ICON_BACK}${esc(label)}</button>`;
   let history = [];
@@ -839,8 +839,9 @@
         <div><dt>The record</dt><dd>${esc(l.meaning)}</dd></div>
         ${u1}
         ${sites}
+        ${l.historians ? `<div><dt>Historians</dt><dd>${esc(l.historians)}</dd></div>` : ""}
         <div><dt>On this map</dt><dd>${esc(l.drawn)}</dd></div>
-        <div><dt>Sources</dt><dd><ul class="srcs">${l.evidence.map((s) => srcRow(s, s === "U1")).join("")}</ul></dd></div>
+        <div><dt>Sources</dt><dd><ul class="srcs">${[...l.evidence, ...l.historiansCite].map((s) => srcRow(s, s === "U1")).join("")}</ul></dd></div>
       </dl>`;
   }
 
@@ -911,6 +912,7 @@
   $("#about-body").append(h(`
     <section class="prose">
       <p><strong>Whose Land? Layers of Power in Early North America</strong> is a graphic history project for UCSB HIST 17A. It follows the Great Lakes and Ohio Country from the Royal Proclamation of 1763 to Winthrop Sargent’s speeches at Mackinac in 1796.</p>
+      <p>Its archival starting point is that manuscript (U1), read through the UCSB Library’s <em>Indigenous Histories and Cultures in North America</em> database. Signed in 1795, the Greenville treaty ceded the post at Mackinac; a year later, Sargent’s speeches show U.S. officials still bargaining there over presents, justice and a visit to Washington.</p>
       <p>The printed atlas has six map cards, A–F, drawn on one frame so they can be stacked. Each records a different act: a British restriction, a peace-treaty border, a plan for new states, a treaty cession, places named in that treaty, and a meeting after it.</p>
     </section>
     <section class="prose">
@@ -925,6 +927,7 @@
 
   const groups = [
     ["primary", "Primary sources", ["U1", "P6", "P1", "P2", "P3", "P4"]],
+    ["scholarship", "Modern scholarship", ["H1"]],
     ["later", "Later map", ["P5"]],
     ["modern", "Modern data", ["G1"]],
   ];
@@ -945,7 +948,7 @@
         </div>
       </article>`;
   };
-  const srcNav = [["primary", "Primary sources"], ["later", "Later map"], ["modern", "Modern data"], ["map", "About the map"], ["data", "Data"]];
+  const srcNav = [["primary", "Primary sources"], ["scholarship", "Scholarship"], ["later", "Later map"], ["modern", "Modern data"], ["map", "About the map"], ["data", "Data"]];
   $("#sources-nav").append(h(srcNav.map(([id, t]) => `<a href="#sec-${id}" data-jump="${id}">${t}</a>`).join("")));
   $("#sources-nav").addEventListener("click", (e) => { const a = e.target.closest("[data-jump]"); if (!a) return; e.preventDefault(); jump(a.dataset.jump); });
   $("#sources-body").append(h(`
