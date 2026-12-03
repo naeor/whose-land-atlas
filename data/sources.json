@@ -1,0 +1,60 @@
+{
+  "U1": {
+    "title": "Winthrop Sargent, Speeches [manuscript], Fort Mackinac, 6-7 Sep. 1796",
+    "archive": "Newberry Library, VAULT oversize Ayer MS 790; UCSB Library subscription to AM Digital",
+    "url": "https://www.indigenoushistoriesandcultures.amdigital.co.uk/Documents/Detail/speeches-manuscript-fort-mackinac-mich.-1796-sept.-6-7/7087949",
+    "record_type": "primary manuscript",
+    "author": "Winthrop Sargent",
+    "date": "1796-09-06 to 1796-09-07",
+    "holding": "Newberry Library, VAULT oversize Ayer MS 790",
+    "access_route": "UCSB Library American Indian & Indigenous Studies guide > Adam Matthew Digital Indigenous Histories and Cultures in North America (campus subscription)"
+  },
+  "P1": {
+    "title": "Daniel Paterson, Cantonment of His Majesty's Forces in N. America, Mar. 1766",
+    "archive": "Library of Congress",
+    "url": "https://www.loc.gov/exhibitions/two-georges/about-this-exhibition/british-beginnings/expanding-the-british-empire/the-proclamation-line/",
+    "record_type": "primary document or period map",
+    "author": "Daniel Paterson",
+    "date": "1766-03"
+  },
+  "P2": {
+    "title": "Treaty of Paris, Article II, 3 Sep. 1783",
+    "archive": "National Archives",
+    "url": "https://www.archives.gov/milestone-documents/treaty-of-paris",
+    "record_type": "primary document or period map",
+    "author": "Great Britain and United States",
+    "date": "1783-09-03"
+  },
+  "P3": {
+    "title": "United States in Congress Assembled, Resolution for Government of Western Territory, 23 Apr. 1784",
+    "archive": "Library of Congress",
+    "url": "https://www.loc.gov/resource/bdsdcc.13401/",
+    "record_type": "primary document or period map",
+    "author": "United States in Congress Assembled",
+    "date": "1784-04-23"
+  },
+  "P4": {
+    "title": "Treaty of Greenville, Articles III-IV, 3 Aug. 1795",
+    "archive": "Library of Congress digitization of Charles A. Kent (1919), pp. 14-17; ratified treaty no. 23",
+    "url": "https://www.loc.gov/item/19013726/",
+    "record_type": "primary document or period map",
+    "author": "United States and named Indigenous nations",
+    "date": "1795-08-03"
+  },
+  "P5": {
+    "title": "Charles A. Kent, Map of the Treaty of Greenville (retrospective), 1919",
+    "archive": "Library of Congress, digitized book image 9",
+    "url": "https://www.loc.gov/resource/gdcmassbookdig.treatyofgreenvil00kent/?sp=9",
+    "record_type": "retrospective historical map",
+    "author": "Charles A. Kent",
+    "date": "1919"
+  },
+  "G1": {
+    "title": "Natural Earth lakes and rivers, modern physical reference",
+    "archive": "Natural Earth vector source; local simplified coordinate copy in physical_geography.json",
+    "url": "https://github.com/nvkelso/natural-earth-vector",
+    "record_type": "modern physical data",
+    "author": "Natural Earth contributors",
+    "date": "modern reference"
+  }
+}

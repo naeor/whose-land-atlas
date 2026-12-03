@@ -1,0 +1,134 @@
+[
+  {
+    "id": "A",
+    "year": 1763,
+    "title": "Royal Proclamation Line",
+    "subtitle": "British restriction on colonial land grants west of the Appalachian divide. Approximate segment.",
+    "historical_meaning": "British rule limiting colonial land grants or acquisition west of the Appalachian Proclamation Line.",
+    "evidence_ids": [
+      "P1"
+    ],
+    "geometry_feature_ids": [
+      "A.region.1",
+      "A.boundary.1"
+    ],
+    "interpretive_limit": "Approximate southern Appalachian study segment. The polygon is the western restriction portion shown in this atlas; its northern cutoff and map-frame edges are not historical boundaries.",
+    "monochrome_style": {
+      "pattern": "forward diagonal",
+      "stroke": "dashed",
+      "semantic": "settlement restriction"
+    }
+  },
+  {
+    "id": "B",
+    "year": 1783,
+    "title": "A claim bounded by water",
+    "subtitle": "Treaty of Paris, Article II. U.S. claim lies east of Mississippi and south of the lake route.",
+    "historical_meaning": "Interstate territorial claim agreed by Britain and the United States in 1783.",
+    "evidence_ids": [
+      "P2"
+    ],
+    "geometry_feature_ids": [
+      "B.region.1",
+      "B.region.2",
+      "B.boundary.1",
+      "B.boundary.2"
+    ],
+    "interpretive_limit": "Treaty claim in the map window. Lake midlines are approximate; the disputed northwestern connection is omitted, not reconstructed. Claim is not settlement or control.",
+    "monochrome_style": {
+      "pattern": "reverse diagonal",
+      "stroke": "solid with open-circle ticks",
+      "semantic": "interstate territorial claim"
+    }
+  },
+  {
+    "id": "C",
+    "year": 1784,
+    "title": "A conditional plan for states",
+    "subtitle": "Adopted resolution: two-degree bands from 45 N; meridians through Ohio Falls and Kanawha mouth.",
+    "historical_meaning": "Conditional congressional plan for future western states in 1784.",
+    "evidence_ids": [
+      "P3"
+    ],
+    "geometry_feature_ids": [
+      "C.region.1",
+      "C.region.2",
+      "C.region.3",
+      "C.boundary.1",
+      "C.boundary.2",
+      "C.boundary.3",
+      "C.boundary.4",
+      "C.boundary.5"
+    ],
+    "interpretive_limit": "Central corridor excerpt of the conditional 23 April 1784 state proposal. The resolution includes Ohio River and eastern exception rules; proposal was not a surveyed state system.",
+    "monochrome_style": {
+      "pattern": "vertical",
+      "stroke": "dotted",
+      "semantic": "conditional administrative proposal"
+    }
+  },
+  {
+    "id": "D",
+    "year": 1795,
+    "title": "The Greenville cession",
+    "subtitle": "Article III: signatory nations ceded claims east and south of this general line. Bends are approximate.",
+    "historical_meaning": "General region of Indigenous signatories' claims ceded under Greenville Article III.",
+    "evidence_ids": [
+      "P4",
+      "P5"
+    ],
+    "geometry_feature_ids": [
+      "D.region.1",
+      "D.boundary.1"
+    ],
+    "interpretive_limit": "Mapped Ohio portion of claims ceded east/south of the 1795 general line. Intermediate bends are approximate; Kent 1919 is a retrospective aid.",
+    "monochrome_style": {
+      "pattern": "crosshatch",
+      "stroke": "solid with side ticks",
+      "semantic": "treaty cession"
+    }
+  },
+  {
+    "id": "E",
+    "year": 1795,
+    "title": "Named places in the treaty",
+    "subtitle": "III = additional cession sites. IV = Vincennes, excepted from U.S. relinquishment. Symbols mark places, not parcel size.",
+    "historical_meaning": "Named treaty cession sites and a separate retained U.S. post claim.",
+    "evidence_ids": [
+      "P4"
+    ],
+    "geometry_feature_ids": [
+      "E.site.1",
+      "E.site.2",
+      "E.site.3",
+      "E.site.4",
+      "E.site.5",
+      "E.site.6"
+    ],
+    "interpretive_limit": "Selected Greenville Article III additional cession sites and Article IV Vincennes exception. Point symbols do not show acreage or exact parcel outlines.",
+    "monochrome_style": {
+      "pattern": "none",
+      "stroke": "small ring; X for Article IV",
+      "semantic": "named treaty place"
+    }
+  },
+  {
+    "id": "F",
+    "year": 1796,
+    "title": "Diplomacy at Mackinac",
+    "subtitle": "Sargent addressed Anishinaabe and Odawa leaders; this is a U.S. official record.",
+    "historical_meaning": "Documented diplomatic encounter following the treaty.",
+    "evidence_ids": [
+      "U1"
+    ],
+    "geometry_feature_ids": [
+      "F.site.1"
+    ],
+    "interpretive_limit": "Probable site of the 1796 Mackinac speeches, recorded by a U.S. official; no Indigenous territorial polygon is inferred.",
+    "monochrome_style": {
+      "pattern": "none",
+      "stroke": "large punctuated ring",
+      "semantic": "documented diplomacy"
+    }
+  }
+]

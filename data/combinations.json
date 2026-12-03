@@ -1,0 +1,83 @@
+[
+  {
+    "stack": [
+      "A",
+      "B"
+    ],
+    "question": "How did western land policy become a larger territorial claim?",
+    "observation": "Compare the Appalachian restriction with the 1783 claim.",
+    "interpretation": "The British restriction on colonial land grants and the later U.S.-British border describe different powers. The 1783 interstate treaty did not document Indigenous consent to the whole claim.",
+    "source_ids": [
+      "P1",
+      "P2"
+    ]
+  },
+  {
+    "stack": [
+      "B",
+      "C"
+    ],
+    "question": "What did Congress plan inside a claimed border?",
+    "observation": "Find the proposed latitude bands within the 1783 claim.",
+    "interpretation": "The 1784 plan made future states and sales conditional on land purchased from Indigenous inhabitants. A proposed grid was not occupation or a completed purchase.",
+    "source_ids": [
+      "P2",
+      "P3"
+    ]
+  },
+  {
+    "stack": [
+      "B",
+      "D"
+    ],
+    "question": "What changed inside the earlier U.S. claim?",
+    "observation": "Locate the 1795 cession portion within the wider 1783 claim.",
+    "interpretation": "Greenville distinguished lands east and south of its general line from other Indigenous lands even though the entire region lay inside the earlier British-U.S. boundary.",
+    "source_ids": [
+      "P2",
+      "P4",
+      "P5"
+    ]
+  },
+  {
+    "stack": [
+      "D",
+      "E"
+    ],
+    "question": "What does a general treaty line omit?",
+    "observation": "Look for named sites in addition to the cession portion.",
+    "interpretation": "Article III named separate post and portage sites. Article IV treated Vincennes as an exception to U.S. relinquishment; a single continuous boundary cannot show those distinct terms.",
+    "source_ids": [
+      "P4"
+    ]
+  },
+  {
+    "stack": [
+      "F",
+      "E"
+    ],
+    "question": "Did a treaty end diplomacy at a post?",
+    "observation": "Place the Mackinac meeting and treaty site together.",
+    "interpretation": "Sargent’s 1796 U.S. record shows continued diplomacy with Anishinaabe and Odawa leaders after Greenville. It preserves the official’s words, not the leaders’ complete narrative.",
+    "source_ids": [
+      "P4",
+      "U1"
+    ]
+  },
+  {
+    "stack": [
+      "C",
+      "D",
+      "F"
+    ],
+    "question": "What kinds of power share the same map?",
+    "observation": "Compare a paper state plan, a treaty region, and a later meeting.",
+    "interpretation": "The three sources document a conditional administrative plan, a negotiated land cession, and continuing diplomatic action. Their geographic overlap does not make them the same kind of control.",
+    "source_ids": [
+      "P3",
+      "P4",
+      "P5",
+      "U1"
+    ]
+  }
+]

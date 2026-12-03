@@ -1,0 +1,1155 @@
+{
+  "type": "FeatureCollection",
+  "name": "Whose Land historical layers, uncut",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "A.region.1",
+      "properties": {
+        "layer_id": "A",
+        "year": 1763,
+        "title": "Royal Proclamation Line",
+        "subtitle": "British restriction on colonial land grants west of the Appalachian divide. Approximate segment.",
+        "historical_meaning": "British rule limiting colonial land grants or acquisition west of the Appalachian Proclamation Line.",
+        "source_ids": [
+          "P1"
+        ],
+        "uncertainty": "Approximate southern Appalachian study segment. The polygon is the western restriction portion shown in this atlas; its northern cutoff and map-frame edges are not historical boundaries.",
+        "feature_kind": "historical_region",
+        "region_part": 1,
+        "paper_structure": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -93.0,
+              37.5
+            ],
+            [
+              -81.8,
+              37.5
+            ],
+            [
+              -81.25,
+              38.1
+            ],
+            [
+              -80.65,
+              38.75
+            ],
+            [
+              -80.2,
+              39.4
+            ],
+            [
+              -79.5,
+              40.1
+            ],
+            [
+              -78.8,
+              40.7
+            ],
+            [
+              -78.2,
+              41.3
+            ],
+            [
+              -93.0,
+              41.3
+            ],
+            [
+              -93.0,
+              37.5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A.boundary.1",
+      "properties": {
+        "layer_id": "A",
+        "year": 1763,
+        "title": "Royal Proclamation Line",
+        "subtitle": "British restriction on colonial land grants west of the Appalachian divide. Approximate segment.",
+        "historical_meaning": "British rule limiting colonial land grants or acquisition west of the Appalachian Proclamation Line.",
+        "source_ids": [
+          "P1"
+        ],
+        "uncertainty": "Approximate southern Appalachian study segment. The polygon is the western restriction portion shown in this atlas; its northern cutoff and map-frame edges are not historical boundaries.",
+        "feature_kind": "documented_or_schematic_boundary",
+        "paper_structure": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.8,
+            37.5
+          ],
+          [
+            -81.25,
+            38.1
+          ],
+          [
+            -80.65,
+            38.75
+          ],
+          [
+            -80.2,
+            39.4
+          ],
+          [
+            -79.5,
+            40.1
+          ],
+          [
+            -78.8,
+            40.7
+          ],
+          [
+            -78.2,
+            41.3
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "B.region.1",
+      "properties": {
+        "layer_id": "B",
+        "year": 1783,
+        "title": "A claim bounded by water",
+        "subtitle": "Treaty of Paris, Article II. U.S. claim lies east of Mississippi and south of the lake route.",
+        "historical_meaning": "Interstate territorial claim agreed by Britain and the United States in 1783.",
+        "source_ids": [
+          "P2"
+        ],
+        "uncertainty": "Treaty claim in the map window. Lake midlines are approximate; the disputed northwestern connection is omitted, not reconstructed. Claim is not settlement or control.",
+        "feature_kind": "historical_region",
+        "region_part": 1,
+        "paper_structure": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -90.2,
+              48.4
+            ],
+            [
+              -89.2,
+              48.1
+            ],
+            [
+              -88.5,
+              47.95
+            ],
+            [
+              -87.4,
+              47.8
+            ],
+            [
+              -86.2,
+              47.15
+            ],
+            [
+              -84.45,
+              46.54
+            ],
+            [
+              -84.4,
+              46.05
+            ],
+            [
+              -83.65,
+              45.7
+            ],
+            [
+              -82.8,
+              45.22
+            ],
+            [
+              -82.44,
+              43.05
+            ],
+            [
+              -82.45,
+              42.61
+            ],
+            [
+              -82.9,
+              42.28
+            ],
+            [
+              -82.3,
+              42.05
+            ],
+            [
+              -81.15,
+              42.13
+            ],
+            [
+              -80.0,
+              42.5
+            ],
+            [
+              -79.05,
+              42.92
+            ],
+            [
+              -79.04,
+              43.1
+            ],
+            [
+              -78.8,
+              43.28
+            ],
+            [
+              -77.45,
+              43.52
+            ],
+            [
+              -76.4,
+              43.62
+            ],
+            [
+              -75.0,
+              44.2
+            ],
+            [
+              -75.0,
+              37.5
+            ],
+            [
+              -90.2,
+              37.5
+            ],
+            [
+              -90.2,
+              48.4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "B.region.2",
+      "properties": {
+        "layer_id": "B",
+        "year": 1783,
+        "title": "A claim bounded by water",
+        "subtitle": "Treaty of Paris, Article II. U.S. claim lies east of Mississippi and south of the lake route.",
+        "historical_meaning": "Interstate territorial claim agreed by Britain and the United States in 1783.",
+        "source_ids": [
+          "P2"
+        ],
+        "uncertainty": "Treaty claim in the map window. Lake midlines are approximate; the disputed northwestern connection is omitted, not reconstructed. Claim is not settlement or control.",
+        "feature_kind": "historical_region",
+        "region_part": 2,
+        "paper_structure": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -90.2,
+              37.5
+            ],
+            [
+              -90.2,
+              44.6
+            ],
+            [
+              -92.54,
+              44.6
+            ],
+            [
+              -91.84,
+              44.19
+            ],
+            [
+              -91.18,
+              43.36
+            ],
+            [
+              -90.96,
+              42.72
+            ],
+            [
+              -90.35,
+              42.21
+            ],
+            [
+              -90.32,
+              41.71
+            ],
+            [
+              -91.07,
+              41.21
+            ],
+            [
+              -91.39,
+              40.54
+            ],
+            [
+              -91.38,
+              39.75
+            ],
+            [
+              -90.22,
+              38.9
+            ],
+            [
+              -90.37,
+              38.25
+            ],
+            [
+              -89.52,
+              37.58
+            ],
+            [
+              -90.2,
+              37.5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "B.boundary.1",
+      "properties": {
+        "layer_id": "B",
+        "year": 1783,
+        "title": "A claim bounded by water",
+        "subtitle": "Treaty of Paris, Article II. U.S. claim lies east of Mississippi and south of the lake route.",
+        "historical_meaning": "Interstate territorial claim agreed by Britain and the United States in 1783.",
+        "source_ids": [
+          "P2"
+        ],
+        "uncertainty": "Treaty claim in the map window. Lake midlines are approximate; the disputed northwestern connection is omitted, not reconstructed. Claim is not settlement or control.",
+        "feature_kind": "documented_or_schematic_boundary",
+        "paper_structure": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -89.52,
+            37.58
+          ],
+          [
+            -90.37,
+            38.25
+          ],
+          [
+            -90.22,
+            38.9
+          ],
+          [
+            -91.38,
+            39.75
+          ],
+          [
+            -91.39,
+            40.54
+          ],
+          [
+            -91.07,
+            41.21
+          ],
+          [
+            -90.32,
+            41.71
+          ],
+          [
+            -90.35,
+            42.21
+          ],
+          [
+            -90.96,
+            42.72
+          ],
+          [
+            -91.18,
+            43.36
+          ],
+          [
+            -91.84,
+            44.19
+          ],
+          [
+            -92.54,
+            44.6
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "B.boundary.2",
+      "properties": {
+        "layer_id": "B",
+        "year": 1783,
+        "title": "A claim bounded by water",
+        "subtitle": "Treaty of Paris, Article II. U.S. claim lies east of Mississippi and south of the lake route.",
+        "historical_meaning": "Interstate territorial claim agreed by Britain and the United States in 1783.",
+        "source_ids": [
+          "P2"
+        ],
+        "uncertainty": "Treaty claim in the map window. Lake midlines are approximate; the disputed northwestern connection is omitted, not reconstructed. Claim is not settlement or control.",
+        "feature_kind": "documented_or_schematic_boundary",
+        "paper_structure": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -90.2,
+            48.4
+          ],
+          [
+            -89.2,
+            48.1
+          ],
+          [
+            -88.5,
+            47.95
+          ],
+          [
+            -87.4,
+            47.8
+          ],
+          [
+            -86.2,
+            47.15
+          ],
+          [
+            -84.45,
+            46.54
+          ],
+          [
+            -84.4,
+            46.05
+          ],
+          [
+            -83.65,
+            45.7
+          ],
+          [
+            -82.8,
+            45.22
+          ],
+          [
+            -82.44,
+            43.05
+          ],
+          [
+            -82.45,
+            42.61
+          ],
+          [
+            -82.9,
+            42.28
+          ],
+          [
+            -82.3,
+            42.05
+          ],
+          [
+            -81.15,
+            42.13
+          ],
+          [
+            -80.0,
+            42.5
+          ],
+          [
+            -79.05,
+            42.92
+          ],
+          [
+            -79.04,
+            43.1
+          ],
+          [
+            -78.8,
+            43.28
+          ],
+          [
+            -77.45,
+            43.52
+          ],
+          [
+            -76.4,
+            43.62
+          ],
+          [
+            -75.0,
+            44.2
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "C.region.1",
+      "properties": {
+        "layer_id": "C",
+        "year": 1784,
+        "title": "A conditional plan for states",
+        "subtitle": "Adopted resolution: two-degree bands from 45 N; meridians through Ohio Falls and Kanawha mouth.",
+        "historical_meaning": "Conditional congressional plan for future western states in 1784.",
+        "source_ids": [
+          "P3"
+        ],
+        "uncertainty": "Central corridor excerpt of the conditional 23 April 1784 state proposal. The resolution includes Ohio River and eastern exception rules; proposal was not a surveyed state system.",
+        "feature_kind": "historical_region",
+        "region_part": 1,
+        "paper_structure": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -85.76,
+              43.0
+            ],
+            [
+              -82.15,
+              43.0
+            ],
+            [
+              -82.15,
+              45.0
+            ],
+            [
+              -85.76,
+              45.0
+            ],
+            [
+              -85.76,
+              43.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "C.region.2",
+      "properties": {
+        "layer_id": "C",
+        "year": 1784,
+        "title": "A conditional plan for states",
+        "subtitle": "Adopted resolution: two-degree bands from 45 N; meridians through Ohio Falls and Kanawha mouth.",
+        "historical_meaning": "Conditional congressional plan for future western states in 1784.",
+        "source_ids": [
+          "P3"
+        ],
+        "uncertainty": "Central corridor excerpt of the conditional 23 April 1784 state proposal. The resolution includes Ohio River and eastern exception rules; proposal was not a surveyed state system.",
+        "feature_kind": "historical_region",
+        "region_part": 2,
+        "paper_structure": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -85.76,
+              41.0
+            ],
+            [
+              -82.15,
+              41.0
+            ],
+            [
+              -82.15,
+              43.0
+            ],
+            [
+              -85.76,
+              43.0
+            ],
+            [
+              -85.76,
+              41.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "C.region.3",
+      "properties": {
+        "layer_id": "C",
+        "year": 1784,
+        "title": "A conditional plan for states",
+        "subtitle": "Adopted resolution: two-degree bands from 45 N; meridians through Ohio Falls and Kanawha mouth.",
+        "historical_meaning": "Conditional congressional plan for future western states in 1784.",
+        "source_ids": [
+          "P3"
+        ],
+        "uncertainty": "Central corridor excerpt of the conditional 23 April 1784 state proposal. The resolution includes Ohio River and eastern exception rules; proposal was not a surveyed state system.",
+        "feature_kind": "historical_region",
+        "region_part": 3,
+        "paper_structure": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -85.76,
+              38.28
+            ],
+            [
+              -85.35,
+              38.4
+            ],
+            [
+              -84.9,
+              38.8
+            ],
+            [
+              -84.5,
+              39.1
+            ],
+            [
+              -83.3,
+              38.75
+            ],
+            [
+              -82.15,
+              38.84
+            ],
+            [
+              -82.15,
+              41.0
+            ],
+            [
+              -85.76,
+              41.0
+            ],
+            [
+              -85.76,
+              38.28
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "C.boundary.1",
+      "properties": {
+        "layer_id": "C",
+        "year": 1784,
+        "title": "A conditional plan for states",
+        "subtitle": "Adopted resolution: two-degree bands from 45 N; meridians through Ohio Falls and Kanawha mouth.",
+        "historical_meaning": "Conditional congressional plan for future western states in 1784.",
+        "source_ids": [
+          "P3"
+        ],
+        "uncertainty": "Central corridor excerpt of the conditional 23 April 1784 state proposal. The resolution includes Ohio River and eastern exception rules; proposal was not a surveyed state system.",
+        "feature_kind": "documented_or_schematic_boundary",
+        "paper_structure": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -85.76,
+            38.28
+          ],
+          [
+            -85.76,
+            44.8
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "C.boundary.2",
+      "properties": {
+        "layer_id": "C",
+        "year": 1784,
+        "title": "A conditional plan for states",
+        "subtitle": "Adopted resolution: two-degree bands from 45 N; meridians through Ohio Falls and Kanawha mouth.",
+        "historical_meaning": "Conditional congressional plan for future western states in 1784.",
+        "source_ids": [
+          "P3"
+        ],
+        "uncertainty": "Central corridor excerpt of the conditional 23 April 1784 state proposal. The resolution includes Ohio River and eastern exception rules; proposal was not a surveyed state system.",
+        "feature_kind": "documented_or_schematic_boundary",
+        "paper_structure": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -82.15,
+            38.84
+          ],
+          [
+            -82.15,
+            42.2
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "C.boundary.3",
+      "properties": {
+        "layer_id": "C",
+        "year": 1784,
+        "title": "A conditional plan for states",
+        "subtitle": "Adopted resolution: two-degree bands from 45 N; meridians through Ohio Falls and Kanawha mouth.",
+        "historical_meaning": "Conditional congressional plan for future western states in 1784.",
+        "source_ids": [
+          "P3"
+        ],
+        "uncertainty": "Central corridor excerpt of the conditional 23 April 1784 state proposal. The resolution includes Ohio River and eastern exception rules; proposal was not a surveyed state system.",
+        "feature_kind": "documented_or_schematic_boundary",
+        "paper_structure": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -89.0,
+            41.0
+          ],
+          [
+            -82.15,
+            41.0
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "C.boundary.4",
+      "properties": {
+        "layer_id": "C",
+        "year": 1784,
+        "title": "A conditional plan for states",
+        "subtitle": "Adopted resolution: two-degree bands from 45 N; meridians through Ohio Falls and Kanawha mouth.",
+        "historical_meaning": "Conditional congressional plan for future western states in 1784.",
+        "source_ids": [
+          "P3"
+        ],
+        "uncertainty": "Central corridor excerpt of the conditional 23 April 1784 state proposal. The resolution includes Ohio River and eastern exception rules; proposal was not a surveyed state system.",
+        "feature_kind": "documented_or_schematic_boundary",
+        "paper_structure": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -88.8,
+            43.0
+          ],
+          [
+            -82.15,
+            43.0
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "C.boundary.5",
+      "properties": {
+        "layer_id": "C",
+        "year": 1784,
+        "title": "A conditional plan for states",
+        "subtitle": "Adopted resolution: two-degree bands from 45 N; meridians through Ohio Falls and Kanawha mouth.",
+        "historical_meaning": "Conditional congressional plan for future western states in 1784.",
+        "source_ids": [
+          "P3"
+        ],
+        "uncertainty": "Central corridor excerpt of the conditional 23 April 1784 state proposal. The resolution includes Ohio River and eastern exception rules; proposal was not a surveyed state system.",
+        "feature_kind": "documented_or_schematic_boundary",
+        "paper_structure": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -89.6,
+            39.0
+          ],
+          [
+            -85.76,
+            39.0
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D.region.1",
+      "properties": {
+        "layer_id": "D",
+        "year": 1795,
+        "title": "The Greenville cession",
+        "subtitle": "Article III: signatory nations ceded claims east and south of this general line. Bends are approximate.",
+        "historical_meaning": "General region of Indigenous signatories' claims ceded under Greenville Article III.",
+        "source_ids": [
+          "P4",
+          "P5"
+        ],
+        "uncertainty": "Mapped Ohio portion of claims ceded east/south of the 1795 general line. Intermediate bends are approximate; Kent 1919 is a retrospective aid.",
+        "feature_kind": "historical_region",
+        "region_part": 1,
+        "paper_structure": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -81.7,
+              41.5
+            ],
+            [
+              -81.52,
+              41.1
+            ],
+            [
+              -81.52,
+              40.83
+            ],
+            [
+              -81.45,
+              40.64
+            ],
+            [
+              -82.4,
+              40.54
+            ],
+            [
+              -83.3,
+              40.46
+            ],
+            [
+              -84.38,
+              40.33
+            ],
+            [
+              -84.78,
+              40.41
+            ],
+            [
+              -85.15,
+              38.68
+            ],
+            [
+              -84.6,
+              38.75
+            ],
+            [
+              -83.83,
+              38.73
+            ],
+            [
+              -83.0,
+              38.71
+            ],
+            [
+              -82.29,
+              38.55
+            ],
+            [
+              -82.0,
+              39.01
+            ],
+            [
+              -81.8,
+              38.95
+            ],
+            [
+              -81.66,
+              39.27
+            ],
+            [
+              -81.14,
+              39.46
+            ],
+            [
+              -80.62,
+              40.51
+            ],
+            [
+              -80.52,
+              40.6
+            ],
+            [
+              -80.52,
+              42.0
+            ],
+            [
+              -81.7,
+              41.5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D.boundary.1",
+      "properties": {
+        "layer_id": "D",
+        "year": 1795,
+        "title": "The Greenville cession",
+        "subtitle": "Article III: signatory nations ceded claims east and south of this general line. Bends are approximate.",
+        "historical_meaning": "General region of Indigenous signatories' claims ceded under Greenville Article III.",
+        "source_ids": [
+          "P4",
+          "P5"
+        ],
+        "uncertainty": "Mapped Ohio portion of claims ceded east/south of the 1795 general line. Intermediate bends are approximate; Kent 1919 is a retrospective aid.",
+        "feature_kind": "documented_or_schematic_boundary",
+        "paper_structure": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.7,
+            41.5
+          ],
+          [
+            -81.52,
+            41.1
+          ],
+          [
+            -81.52,
+            40.83
+          ],
+          [
+            -81.45,
+            40.64
+          ],
+          [
+            -82.4,
+            40.54
+          ],
+          [
+            -83.3,
+            40.46
+          ],
+          [
+            -84.38,
+            40.33
+          ],
+          [
+            -84.78,
+            40.41
+          ],
+          [
+            -85.15,
+            38.68
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "E.site.1",
+      "properties": {
+        "layer_id": "E",
+        "year": 1795,
+        "title": "Named places in the treaty",
+        "subtitle": "III = additional cession sites. IV = Vincennes, excepted from U.S. relinquishment. Symbols mark places, not parcel size.",
+        "historical_meaning": "Named treaty cession sites and a separate retained U.S. post claim.",
+        "source_ids": [
+          "P4"
+        ],
+        "uncertainty": "Selected Greenville Article III additional cession sites and Article IV Vincennes exception. Point symbols do not show acreage or exact parcel outlines.",
+        "feature_kind": "documented_place",
+        "name": "Chicago",
+        "paper_structure": false,
+        "treaty_article": "III"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -87.63,
+          41.88
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "E.site.2",
+      "properties": {
+        "layer_id": "E",
+        "year": 1795,
+        "title": "Named places in the treaty",
+        "subtitle": "III = additional cession sites. IV = Vincennes, excepted from U.S. relinquishment. Symbols mark places, not parcel size.",
+        "historical_meaning": "Named treaty cession sites and a separate retained U.S. post claim.",
+        "source_ids": [
+          "P4"
+        ],
+        "uncertainty": "Selected Greenville Article III additional cession sites and Article IV Vincennes exception. Point symbols do not show acreage or exact parcel outlines.",
+        "feature_kind": "documented_place",
+        "name": "Fort Wayne",
+        "paper_structure": false,
+        "treaty_article": "III"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -85.14,
+          41.08
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "E.site.3",
+      "properties": {
+        "layer_id": "E",
+        "year": 1795,
+        "title": "Named places in the treaty",
+        "subtitle": "III = additional cession sites. IV = Vincennes, excepted from U.S. relinquishment. Symbols mark places, not parcel size.",
+        "historical_meaning": "Named treaty cession sites and a separate retained U.S. post claim.",
+        "source_ids": [
+          "P4"
+        ],
+        "uncertainty": "Selected Greenville Article III additional cession sites and Article IV Vincennes exception. Point symbols do not show acreage or exact parcel outlines.",
+        "feature_kind": "documented_place",
+        "name": "Fort Defiance",
+        "paper_structure": false,
+        "treaty_article": "III"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -84.36,
+          41.28
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "E.site.4",
+      "properties": {
+        "layer_id": "E",
+        "year": 1795,
+        "title": "Named places in the treaty",
+        "subtitle": "III = additional cession sites. IV = Vincennes, excepted from U.S. relinquishment. Symbols mark places, not parcel size.",
+        "historical_meaning": "Named treaty cession sites and a separate retained U.S. post claim.",
+        "source_ids": [
+          "P4"
+        ],
+        "uncertainty": "Selected Greenville Article III additional cession sites and Article IV Vincennes exception. Point symbols do not show acreage or exact parcel outlines.",
+        "feature_kind": "documented_place",
+        "name": "Detroit",
+        "paper_structure": false,
+        "treaty_article": "III"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -83.05,
+          42.33
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "E.site.5",
+      "properties": {
+        "layer_id": "E",
+        "year": 1795,
+        "title": "Named places in the treaty",
+        "subtitle": "III = additional cession sites. IV = Vincennes, excepted from U.S. relinquishment. Symbols mark places, not parcel size.",
+        "historical_meaning": "Named treaty cession sites and a separate retained U.S. post claim.",
+        "source_ids": [
+          "P4"
+        ],
+        "uncertainty": "Selected Greenville Article III additional cession sites and Article IV Vincennes exception. Point symbols do not show acreage or exact parcel outlines.",
+        "feature_kind": "documented_place",
+        "name": "Mackinac",
+        "paper_structure": false,
+        "treaty_article": "III"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -84.63,
+          45.85
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "E.site.6",
+      "properties": {
+        "layer_id": "E",
+        "year": 1795,
+        "title": "Named places in the treaty",
+        "subtitle": "III = additional cession sites. IV = Vincennes, excepted from U.S. relinquishment. Symbols mark places, not parcel size.",
+        "historical_meaning": "Named treaty cession sites and a separate retained U.S. post claim.",
+        "source_ids": [
+          "P4"
+        ],
+        "uncertainty": "Selected Greenville Article III additional cession sites and Article IV Vincennes exception. Point symbols do not show acreage or exact parcel outlines.",
+        "feature_kind": "documented_place",
+        "name": "Vincennes",
+        "paper_structure": false,
+        "treaty_article": "IV"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -87.53,
+          38.68
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "F.site.1",
+      "properties": {
+        "layer_id": "F",
+        "year": 1796,
+        "title": "Diplomacy at Mackinac",
+        "subtitle": "Sargent addressed Anishinaabe and Odawa leaders; this is a U.S. official record.",
+        "historical_meaning": "Documented diplomatic encounter following the treaty.",
+        "source_ids": [
+          "U1"
+        ],
+        "uncertainty": "Probable site of the 1796 Mackinac speeches, recorded by a U.S. official; no Indigenous territorial polygon is inferred.",
+        "feature_kind": "documented_place",
+        "name": "Mackinac",
+        "paper_structure": false,
+        "record_role": "speech_location"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -84.63,
+          45.85
+        ]
+      }
+    }
+  ]
+}

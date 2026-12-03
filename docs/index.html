@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Whose Land? — Layers of Power in Early North America</title>
+<meta name="description" content="A digital atlas of the Great Lakes and Ohio Country, 1763–1796: six historical map layers — a colonial restriction, a treaty claim, a conditional plan, a cession, named treaty places and a recorded diplomatic meeting — read together on one frame.">
+<meta property="og:title" content="Whose Land? — Layers of Power in Early North America">
+<meta property="og:description" content="Great Lakes and Ohio Country · 1763–1796. The digital edition of a stackable paper atlas.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hist17a.libevra.com/">
+<meta name="theme-color" content="#f2f4f2">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=be7f313ab4">
+<script src="app.js?v=be7f313ab4" defer></script>
+</head>
+<body>
+<div class="app" id="app" data-tab="reading">
+  <header class="topbar">
+    <div class="ident">
+      <p class="eyebrow">Digital atlas <span aria-hidden="true">·</span> UCSB HIST 17A</p>
+      <h1>Whose Land?</h1>
+      <p class="sub"><span>Layers of Power in Early North America</span><span class="sep" aria-hidden="true"> · </span><span class="scope">Great Lakes and Ohio Country, 1763–1796</span></p>
+    </div>
+    <nav class="topnav" aria-label="Project">
+      <button type="button" class="textbtn" data-open="about">About</button>
+      <button type="button" class="textbtn" data-open="sources">Sources &amp; method</button>
+      <a class="textbtn hide-sm" href="print/Whose_Land_Print_Atlas.pdf" target="_blank" rel="noopener">Print atlas <span class="unit">PDF</span></a>
+    </nav>
+  </header>
+
+  <main class="bench">
+    <section class="stage" aria-label="Map">
+      <div class="mapcard" id="mapcard">
+        <svg id="map" class="map" role="application" tabindex="0" aria-label="Map of the Great Lakes and Ohio Country. Use plus and minus to zoom, arrow keys to pan, zero to reset. Selected layers and their evidence are listed beside the map." aria-describedby="mapfoot"></svg>
+        <div class="tools" role="group" aria-label="Map view">
+          <button type="button" class="tool" data-zoom="in" aria-label="Zoom in"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 5v10M5 10h10"/></svg></button>
+          <button type="button" class="tool" data-zoom="out" aria-label="Zoom out"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10"/></svg></button>
+          <button type="button" class="tool" data-zoom="reset" aria-label="Reset view"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8V4h4M16 12v4h-4M4 4l4.5 4.5M16 16l-4.5-4.5"/></svg></button>
+          <span class="sep" aria-hidden="true"></span>
+          <button type="button" class="tool panel-tool" id="panelTool" aria-pressed="false" aria-label="Hide reading panel"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.5" y="4.5" width="13" height="11" rx="2"/><path d="M12 4.5v11"/></svg></button>
+        </div>
+        <div class="tip" id="tip" role="tooltip" hidden></div>
+      </div>
+      <p class="foot" id="mapfoot"><span>Blank space does not mean uninhabited land.</span> <span>Hatched edges without a drawn line are study cutoffs, not borders.</span> <button type="button" class="link" data-open="sources" data-section="limits">Map limits</button></p>
+
+      <div class="chips" id="chips" role="group" aria-label="Layers"></div>
+    </section>
+
+    <div class="tabs" role="tablist" aria-label="Panels">
+      <button type="button" role="tab" id="tab-reading" aria-controls="inspector" data-tab="reading">Reading</button>
+      <button type="button" role="tab" id="tab-stacks" aria-controls="readings" data-tab="stacks">Stacks</button>
+      <button type="button" role="tab" id="tab-layers" aria-controls="layers" data-tab="layers">Layers</button>
+    </div>
+
+    <aside class="rail" aria-label="Readings and layers">
+      <section class="group" id="readings" role="tabpanel" aria-labelledby="h-readings">
+        <header class="ghead">
+          <h2 id="h-readings">Readings</h2>
+          <p class="helper">The six stacks printed on the atlas</p>
+        </header>
+        <div class="card list" id="readingList"></div>
+      </section>
+      <section class="group" id="layers" role="tabpanel" aria-labelledby="h-layers">
+        <header class="ghead">
+          <h2 id="h-layers">Layers</h2>
+          <p class="helper">Any combination, one frame</p>
+          <div class="gact"><button type="button" id="clearAll">Clear</button><button type="button" id="resetAll">Reset</button></div>
+        </header>
+        <div class="card list" id="layerList"></div>
+        <div class="fillrow card">
+          <label for="fill" class="fill-label">Fill strength <output id="fillOut" for="fill">100%</output></label>
+          <input type="range" id="fill" min="0" max="150" step="5" value="100">
+        </div>
+      </section>
+    </aside>
+
+    <aside class="inspector" id="inspector" role="tabpanel" aria-labelledby="tab-reading" aria-live="polite" tabindex="-1">
+      <div class="insp" id="insp"></div>
+    </aside>
+  </main>
+
+  <dialog class="sheet" id="dlg-about" aria-labelledby="about-title">
+    <div class="sheet-inner">
+      <header class="sheet-head">
+        <div>
+          <p class="eyebrow">About the project</p>
+          <h2 id="about-title">A paper atlas, extended</h2>
+        </div>
+        <button type="button" class="close" data-close aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+      </header>
+      <div class="sheet-body" id="about-body"></div>
+    </div>
+  </dialog>
+
+  <dialog class="sheet wide" id="dlg-sources" aria-labelledby="sources-title">
+    <div class="sheet-inner">
+      <header class="sheet-head">
+        <div>
+          <p class="eyebrow">Research &amp; methodology</p>
+          <h2 id="sources-title">Sources &amp; method</h2>
+        </div>
+        <button type="button" class="close" data-close aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+      </header>
+      <nav class="sheet-nav" aria-label="Sections" id="sources-nav"></nav>
+      <div class="sheet-body" id="sources-body"></div>
+    </div>
+  </dialog>
+
+  <noscript><p class="noscript">This atlas needs JavaScript to draw the map. The printed edition is available as a <a href="print/Whose_Land_Print_Atlas.pdf">PDF</a>, and the map data as <a href="data/historical_layers.geojson">GeoJSON</a>.</p></noscript>
+</div>
+</body>
+</html>

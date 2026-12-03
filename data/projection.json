@@ -1,0 +1,33 @@
+{
+  "geographic_crs": "EPSG:4326 (GeoJSON longitude, latitude)",
+  "print_projection": "Equirectangular with standard parallel 42.5 degrees North",
+  "extent_lonlat": [
+    -93,
+    37.5,
+    -75,
+    48.4
+  ],
+  "page_points": [
+    792,
+    612
+  ],
+  "frame_points_pdf_bottom_left": [
+    84,
+    56,
+    708,
+    518
+  ],
+  "cos_standard_parallel": 0.7372773368101241,
+  "scale_points_per_degree": 42.38532110091744,
+  "map_x_origin_points": 114.75237004986269,
+  "map_y_origin_points": 56.0,
+  "forward_pdf_formula": "x=MX+(lon-LON0)*cos(42.5deg)*S; y=MY+(lat-LAT0)*S",
+  "svg_viewbox": [
+    0,
+    0,
+    792,
+    612
+  ],
+  "svg_y_formula": "svg_y=612-pdf_y",
+  "frame_is_study_crop_not_historical_boundary": true
+}

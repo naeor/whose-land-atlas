@@ -1,0 +1,17 @@
+{
+  "README.md": "a6711fc01c46aa78e9c13f73670a9a392469657eb3fa04dcff146c792e6031c4",
+  "Research_Notes.md": "1e45aeb90b6416d8afc503bbc11e3df972814939a3d589a7ad81f26b3f9f625f",
+  "combinations.json": "2f64c54576e2f06c4fd9cfb1943ae345513ef23397935136eb6f6e896808c8cd",
+  "geographic_base.svg": "8aa2d005ab8c90e90bd80cee5fef9989c833ed0dbfa5a976d4c2266ba15dfde3",
+  "geographic_basemap.geojson": "4ccac78e98f0e3c7b679830b8322ea7a2af9868c16fc7c80aec2e636f5560120",
+  "historical_A.svg": "a62daec6a7b8d904828a3f3e2c65c8b662cabb754314c1ecd62ee76f3e8e776d",
+  "historical_B.svg": "e36eda9cd62448314e03280e0f1698161375f03de51fa1bfec58ca12f123a001",
+  "historical_C.svg": "92115e4df93b066de611fa6b2b463718bad1f0d6a2b8865b91498a986615fb46",
+  "historical_D.svg": "183d05ca46528c38b9d081a17e79ad33180638430b07a08eb75986e78f95238e",
+  "historical_E.svg": "59fa671f6e97b7950ffa455522d270afecacd8a6f907e88766ded4c8cc794593",
+  "historical_F.svg": "b7aaf45b60eb41ac95ac1f18a0360befcc1bc4ca9b4f63402edfc1bb2916ae1d",
+  "historical_layers.geojson": "0eb599faf8fc890718aaee9b7d5ebfdbf9a2b7a58a788d437f05863d995ff9b3",
+  "layers.json": "35066fc62f5de2891ca76fff93e2508f0e5e0c7ec0e6e8871eda21999fa58e39",
+  "projection.json": "3fb86fa0cea194fccf2ead6882bfcd26b396ea085d1422a702ddb7800db22732",
+  "sources.json": "1af4682a20925685a39c880df89871c1c239e460879fd04d455aff8206ca5dd3"
+}

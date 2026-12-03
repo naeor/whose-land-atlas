@@ -1,0 +1,5 @@
+docs/_check/
+screenshots/_raw/
+*.log
+.DS_Store
+Thumbs.db
