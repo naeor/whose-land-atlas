@@ -6,15 +6,15 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Whose Land? — Layers of Power in Early North America</title>
-<meta name="description" content="A digital atlas of the Great Lakes and Ohio Country, 1763–1796: six historical map layers — a colonial restriction, a treaty claim, a conditional plan, a cession, named treaty places and a recorded diplomatic meeting — read together on one frame.">
+<meta name="description" content="A digital atlas of the Great Lakes and Ohio Country, 1763–1796: six map layers, from the Royal Proclamation of 1763 to the Treaty of Greenville and the 1796 speeches at Mackinac, read together on one frame.">
 <meta property="og:title" content="Whose Land? — Layers of Power in Early North America">
 <meta property="og:description" content="Great Lakes and Ohio Country · 1763–1796. The digital edition of a stackable paper atlas.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hist17a.libevra.com/">
 <meta name="theme-color" content="#f2f4f2">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=4835c03f5f">
-<script src="app.js?v=4835c03f5f" defer></script>
+<link rel="stylesheet" href="styles.css?v=393085181b">
+<script src="app.js?v=393085181b" defer></script>
 </head>
 <body>
 <div class="app" id="app" data-tab="reading">
@@ -26,7 +26,7 @@
     </div>
     <nav class="topnav" aria-label="Project">
       <button type="button" class="textbtn" data-open="about">About</button>
-      <button type="button" class="textbtn" data-open="sources">Sources &amp; method</button>
+      <button type="button" class="textbtn" data-open="sources">Sources</button>
       <a class="textbtn hide-sm" href="print/Whose_Land_Print_Atlas.pdf" target="_blank" rel="noopener">Print atlas <span class="unit">PDF</span></a>
     </nav>
   </header>
@@ -34,7 +34,7 @@
   <main class="bench">
     <section class="stage" aria-label="Map">
       <div class="mapcard" id="mapcard">
-        <svg id="map" class="map" role="application" tabindex="0" aria-label="Map of the Great Lakes and Ohio Country. Use plus and minus to zoom, arrow keys to pan, zero to reset. Selected layers and their evidence are listed beside the map." aria-describedby="mapfoot"></svg>
+        <svg id="map" class="map" role="application" tabindex="0" aria-label="Map of the Great Lakes and Ohio Country. Use plus and minus to zoom, arrow keys to pan, zero to reset. The layers shown are described beside the map." aria-describedby="mapfoot"></svg>
         <div class="tools" role="group" aria-label="Map view">
           <button type="button" class="tool" data-zoom="in" aria-label="Zoom in"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 5v10M5 10h10"/></svg></button>
           <button type="button" class="tool" data-zoom="out" aria-label="Zoom out"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10"/></svg></button>
@@ -44,7 +44,7 @@
         </div>
         <div class="tip" id="tip" role="tooltip" hidden></div>
       </div>
-      <p class="foot" id="mapfoot"><span>Blank space does not mean uninhabited land.</span> <span>Hatched edges without a drawn line are study cutoffs, not borders.</span> <button type="button" class="link" data-open="sources" data-section="limits">Map limits</button></p>
+      <p class="foot" id="mapfoot"><span>Native nations lived across this whole region.</span> <span>Edges without a drawn line are the map frame, not borders.</span> <button type="button" class="link" data-open="sources" data-section="map">About the map</button></p>
 
       <div class="chips" id="chips" role="group" aria-label="Layers"></div>
     </section>
@@ -86,8 +86,8 @@
     <div class="sheet-inner">
       <header class="sheet-head">
         <div>
-          <p class="eyebrow">About the project</p>
-          <h2 id="about-title">A paper atlas, extended</h2>
+          <p class="eyebrow">About</p>
+          <h2 id="about-title">A paper atlas on screen</h2>
         </div>
         <button type="button" class="close" data-close aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
       </header>
@@ -99,8 +99,8 @@
     <div class="sheet-inner">
       <header class="sheet-head">
         <div>
-          <p class="eyebrow">Research &amp; methodology</p>
-          <h2 id="sources-title">Sources &amp; method</h2>
+          <p class="eyebrow">Whose Land?</p>
+          <h2 id="sources-title">Sources</h2>
         </div>
         <button type="button" class="close" data-close aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
       </header>

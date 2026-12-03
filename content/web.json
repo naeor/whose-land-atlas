@@ -1,0 +1,162 @@
+{
+  "_note": "Web-edition text. The data package in ../data is the print-time archive and is not edited; scripts/build.mjs merges this file over it. Card numbers, titles, printed notices, geometry and source IDs P1–P5/U1/G1 are unchanged. Sources checked 2026-12-03.",
+
+
+  "layers": {
+    "A": {
+      "lede": "After the Seven Years’ War, George III closed the land beyond the Appalachian watershed to colonial surveys and purchases.",
+      "meaning": "The Proclamation of 7 October 1763 barred colonial governors from granting land west of the sources of the rivers that flow to the Atlantic. It reserved that land “for the use of the said Indians” — under British sovereignty, and “for the present.”",
+      "drawn": "Only a southern stretch of the line falls inside this map. Its route is approximate, taken from Daniel Paterson’s map of British army posts, which marks the interior “Lands Reserved for the Indians.”",
+      "evidence": ["P6", "P1"]
+    },
+    "B": {
+      "lede": "In the Treaty of Paris, Britain recognized a United States border that ran through the middle of the Great Lakes and down the Mississippi.",
+      "meaning": "Article II drew a line between two governments. No Native nation signed the treaty, and British garrisons stayed at Detroit and Mackinac until 1796.",
+      "drawn": "The line follows the middle of each lake, approximately. The treaty’s northwest corner lies outside the map frame."
+    },
+    "C": {
+      "lede": "On 23 April 1784 Congress resolved to divide the western territory into future states — once the land had been bought from its Native inhabitants.",
+      "meaning": "The states were to be two degrees of latitude tall, counted south from 45°N, between meridians through the Falls of the Ohio and the mouth of the Great Kanawha. No state was formed under this plan; the Northwest Ordinance of 1787 repealed it.",
+      "drawn": "Only the central column of the plan is drawn. Where the Ohio River runs close to 39°N, the river takes the place of that line, following the resolution."
+    },
+    "D": {
+      "lede": "At Greenville in August 1795, a year after the Battle of Fallen Timbers, Native nations of the Ohio country ceded their claims east and south of a line across present-day Ohio.",
+      "meaning": "Article III ran the line from the mouth of the Cuyahoga River to the Ohio River opposite the mouth of the Kentucky. The nations gave up their claims on the east and south side in return for goods now and a yearly delivery of goods.",
+      "drawn": "The line joins the treaty’s landmarks: Cuyahoga mouth, the portage to the Tuscarawas, the crossing above Fort Laurens, Loramie’s store, Fort Recovery and the Ohio. Bends between them are approximate; Kent’s 1919 map (P5) helped place them."
+    },
+    "E": {
+      "lede": "Article III also ceded sixteen separate tracts at forts, portages and posts, many of them far beyond the line.",
+      "meaning": "Five are marked here: Chicago, Fort Wayne, Fort Defiance, Detroit and Mackinac. Vincennes appears in Article IV instead, as land the United States kept when it gave up its claim to the other Native lands north of the Ohio.",
+      "drawn": "Symbols mark locations. Most of the tracts were two to twelve miles square; Detroit and Mackinac included the posts and land around them."
+    },
+    "F": {
+      "lede": "In September 1796, after British troops left Mackinac, Winthrop Sargent spoke for the United States to Ojibwe and Odawa leaders, probably at the post.",
+      "meaning": "Sargent, secretary of the Northwest Territory, told them where their Greenville presents were being paid, announced that Major Henry Burbeck had been sent to the post, promised equal justice for wrongs on both sides, and announced that chiefs would travel east to meet President Washington.",
+      "drawn": "The ring shares Mackinac’s coordinates with layer E. The manuscript does not name the place; the Newberry Library catalogue places the speeches “probably” at Fort Mackinac."
+    }
+  },
+
+  "u1": {
+    "summary": "Two speeches, 6 and 7 September 1796, on one folded sheet. Only Sargent’s words are recorded; the leaders’ replies are not.",
+    "transcribed": "Quotations transcribed from the Newberry Library’s page images.",
+    "quotes": [
+      ["To the “Chipwas,” 6 Sept.", "Fort Wayne at the Old Miami Towns, Defiance upon the Grand Glaize and at Detroit your Chiefs are now receiving their proportions"],
+      ["To the “Ottowas,” 7 Sept.", "We have taken possession of this Post … and all the Forts which were formerly in possession of the British"]
+    ]
+  },
+
+  "sites": {
+    "Chicago": "Greenville, Article III, tract 14: six miles square at the mouth of the Chicago River, “where a fort formerly stood.”",
+    "Fort Wayne": "Greenville, Article III, tract 5: six miles square where the St. Marys and St. Joseph rivers meet.",
+    "Fort Defiance": "Greenville, Article III, tract 4: six miles square where the Auglaize meets the Maumee (“Miami”), “where fort Defiance now stands.”",
+    "Detroit": "Greenville, Article III, tract 12: the post of Detroit and the land around it.",
+    "Mackinac": "Greenville, Article III, tract 13: the post of Michilimackinac, its island and land on the mainland to the north.",
+    "Vincennes": "Greenville, Article IV: the post of Vincennes was excepted when the United States gave up its claim to other Native lands north of the Ohio.",
+    "F": "Probable place of Sargent’s speeches to Ojibwe (“Chipwas,” 6 Sept.) and Odawa (“Ottowas,” 7 Sept.) leaders, 1796."
+  },
+
+  "combinations": {
+    "A+B": {
+      "question": "What changed between 1763 and 1783?",
+      "observation": "The 1763 restriction starts at the mountains; the 1783 border runs to the Mississippi and through the Great Lakes.",
+      "interpretation": "In 1763 Britain told its colonists to stay east of the mountains. Twenty years later Britain accepted a U.S. border that took in the whole interior, in a treaty no Native nation signed.",
+      "sources": ["P6", "P1", "P2"]
+    },
+    "B+C": {
+      "question": "What did Congress plan inside the new border?",
+      "observation": "Find the proposed state bands inside the 1783 claim.",
+      "interpretation": "Seven months after the peace treaty, Congress was laying out states. The plan covered only territory “already purchased, or shall be purchased, of the Indian inhabitants.”"
+    },
+    "B+D": {
+      "question": "How much of the 1783 claim did Greenville cover?",
+      "observation": "Find the 1795 cession inside the larger 1783 claim.",
+      "interpretation": "Greenville covered only part of what the United States had claimed since 1783. In Article IV the United States gave up its claim to the other Native lands north of the Ohio, apart from listed exceptions."
+    },
+    "D+E": {
+      "question": "What does the treaty line leave out?",
+      "observation": "Look for treaty sites outside the ceded area.",
+      "interpretation": "Article III also ceded small tracts at forts and portages far beyond the line, from Detroit to Chicago, and Article IV kept Vincennes as an exception. One boundary cannot show those terms."
+    },
+    "F+E": {
+      "question": "What happened at Mackinac after the treaty?",
+      "observation": "Mackinac carries a treaty tract (E) and a 1796 meeting (F).",
+      "interpretation": "Greenville ceded the post in 1795, but British troops held it until 1796. That September Sargent told Odawa leaders “We have taken possession of this Post” and explained where their treaty presents were paid. The treaty set terms; diplomacy at the post went on."
+    },
+    "C+D+F": {
+      "question": "What kinds of power share this map?",
+      "observation": "Compare a plan for states, a treaty cession and a later meeting.",
+      "interpretation": "Congress’s 1784 plan was repealed before any state was formed; the 1795 cession was a signed agreement; the 1796 speeches show U.S. officials still negotiating presents, justice and a visit to Washington."
+    }
+  },
+
+  "sources": {
+    "U1": {
+      "kind": "primary",
+      "cite": "Winthrop Sargent, “Speeches [Fort Mackinac, Mich.], 1796 Sept. 6–7,” manuscript, 4 pp., Ayer MS 790, Edward E. Ayer Manuscript Collection, Newberry Library, Chicago. In <em>Indigenous Histories and Cultures in North America</em> (Adam Matthew Digital), UCSB Library.",
+      "short": "Sargent, Speeches at Fort Mackinac, 6–7 Sept. 1796",
+      "date": "6–7 September 1796",
+      "holding": "Newberry Library, Ayer MS 790",
+      "links": [
+        ["UCSB Library database (Adam Matthew Digital)", "https://www.indigenoushistoriesandcultures.amdigital.co.uk/Documents/Detail/speeches-manuscript-fort-mackinac-mich.-1796-sept.-6-7/7087949"],
+        ["Newberry Library page images (open access)", "https://collections.newberry.org/asset-management/2KXJ8ZSWE2VO3"]
+      ]
+    },
+    "P1": {
+      "kind": "primary",
+      "cite": "Daniel Paterson, <em>Cantonment of His Majesty’s Forces in N. America According to the Disposition Now Made &amp; to Be Compleated as Soon as Practicable, Taken from the General Distribution Dated at New York 29th. March 1766</em>, manuscript map, [1767]. Library of Congress, Geography and Map Division, G3301.R2 1767 .P3.",
+      "short": "Paterson, Cantonment of His Majesty’s Forces, [1767]",
+      "date": "[1767]",
+      "holding": "Library of Congress, G3301.R2 1767 .P3",
+      "links": [["Library of Congress", "https://www.loc.gov/item/gm72002042/"]]
+    },
+    "P2": {
+      "kind": "primary",
+      "cite": "Definitive Treaty of Peace between the United States and Great Britain (Treaty of Paris), 3 September 1783, Article II. Perfected Treaties, 1778–1945, General Records of the United States Government, Record Group 11, National Archives.",
+      "short": "Treaty of Paris, Article II, 1783",
+      "date": "3 September 1783",
+      "holding": "National Archives, Record Group 11",
+      "links": [["National Archives", "https://www.archives.gov/milestone-documents/treaty-of-paris"]]
+    },
+    "P3": {
+      "kind": "primary",
+      "cite": "United States in Congress Assembled, <em>By the United States in Congress Assembled. April 23, 1784. Resolved, That So Much of the Territory Ceded …</em>, broadside (Hartford: Hudson and Goodwin, [1785]). Library of Congress, Continental Congress Broadside Collection.",
+      "short": "Congress, Resolution of 23 April 1784",
+      "date": "23 April 1784 (printed [1785])",
+      "holding": "Library of Congress, Continental Congress Broadside Collection",
+      "links": [["Library of Congress", "https://www.loc.gov/item/90898212/"]]
+    },
+    "P4": {
+      "kind": "primary",
+      "cite": "Treaty of Greenville, 3 August 1795, Articles III–IV. “Ratified Indian Treaty 23: Wyandot, Delaware, Shawnee, Ottawa, Chippewa, Potawatomi, Eel River, Wea, Kickapoo, Piankashaw, and Kaskaskia – Greenville, August 3, 1795,” Indian Treaties, Record Group 11, National Archives, NAID 170281462.",
+      "short": "Treaty of Greenville, Articles III–IV, 1795",
+      "date": "3 August 1795",
+      "holding": "National Archives, NAID 170281462",
+      "links": [["National Archives Catalog", "https://catalog.archives.gov/id/170281462"]]
+    },
+    "P5": {
+      "kind": "later",
+      "cite": "Charles A. Kent, <em>The Treaty of Greenville, August 3, 1795</em> (Springfield, IL: Schnepp &amp; Barnes, 1919), folding map. Reprinted from <em>Journal of the Illinois State Historical Society</em> 10, no. 4 (1918).",
+      "short": "Kent, The Treaty of Greenville, 1919 (map)",
+      "date": "1919",
+      "holding": "Library of Congress",
+      "note": "A 1919 map, used only to place the treaty’s landmarks.",
+      "links": [["Library of Congress", "https://www.loc.gov/item/19013726/"]]
+    },
+    "P6": {
+      "kind": "primary",
+      "cite": "George III, Royal Proclamation, 7 October 1763. Transcription, Avalon Project, Yale Law School.",
+      "short": "Royal Proclamation, 7 October 1763",
+      "date": "7 October 1763",
+      "holding": "Transcription: Avalon Project, Yale Law School",
+      "links": [["Avalon Project", "https://avalon.law.yale.edu/18th_century/proc1763.asp"]]
+    },
+    "G1": {
+      "kind": "modern",
+      "cite": "Natural Earth, lakes and rivers vector data (public domain).",
+      "short": "Natural Earth lakes and rivers",
+      "date": "modern",
+      "holding": "naturalearthdata.com",
+      "links": [["Natural Earth", "https://www.naturalearthdata.com/"]]
+    }
+  }
+}

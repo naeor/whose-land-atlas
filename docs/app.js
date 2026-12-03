@@ -138,7 +138,7 @@
   }
   const crosses = [[frame.x, frame.y], [frame.x + frame.w, frame.y], [frame.x, frame.y + frame.h], [frame.x + frame.w, frame.y + frame.h]].map(([x, y]) => ({ x, y, p: el("path", { class: "cross" }, ov.grat) }));
   const frameCaption = el("text", { class: "lbl-frame" }, ov.grat);
-  frameCaption.textContent = "Study frame 93°–75°W, 37.5°–48.4°N · the frame is not a historical boundary";
+  frameCaption.textContent = "93°–75°W, 37.5°–48.4°N";
 
   const waterLabels = atlas.basemap.labels.map((lb) => {
     const t = el("text", { class: `halo ${lb.kind === "lake" ? "lbl-lake" : "lbl-river"}`, "text-anchor": "middle" }, ov.water);
@@ -514,7 +514,7 @@
     const key = out.map((o) => o.layer + o.kind + o.index).join("|");
     if (key !== tipKey) {
       tipKey = key;
-      tip.replaceChildren(h(`<ul>${out.slice(0, 6).map((o) => `<li><span class="lt" data-c="${o.layer}">${o.layer}</span><span>${esc(hitLabel(o))}</span></li>`).join("")}</ul><p class="hint">${out.length > 1 ? "Click to choose a record" : "Click for evidence"}</p>`));
+      tip.replaceChildren(h(`<ul>${out.slice(0, 6).map((o) => `<li><span class="lt" data-c="${o.layer}">${o.layer}</span><span>${esc(hitLabel(o))}</span></li>`).join("")}</ul><p class="hint">${out.length > 1 ? "Click to choose" : "Click to read"}</p>`));
       tip.querySelectorAll("[data-c]").forEach((n) => n.style.setProperty("--c", color[n.dataset.c]));
     }
     tip.hidden = false;
@@ -659,7 +659,7 @@
         <span class="meta"><span class="yr" data-c="${l.id}"><b>${l.id}</b>${l.year}</span><span class="title">${esc(l.title)}</span></span>
         <span class="check" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.6l4.5-5"/></svg></span>
       </button>
-      <button type="button" class="info" data-layerinfo="${l.id}" aria-label="About layer ${l.id}: evidence and limits">${ICON_INFO}</button>
+      <button type="button" class="info" data-layerinfo="${l.id}" aria-label="About layer ${l.id}">${ICON_INFO}</button>
     </div>`).join("")));
   layerList.addEventListener("click", (e) => {
     const t = e.target.closest("[data-toggle]");
@@ -699,10 +699,12 @@
   const srcRow = (id, feat) => {
     const s = SRC[id];
     if (!s) return "";
-    return `<li class="src${feat ? " feat" : ""}"><span class="sid">${id}</span><div><p class="st">${esc(s.title)}</p><p class="sm">${esc(typeLabel(s.record_type))} · ${esc(s.holding || s.archive)}</p></div><a class="go" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${id} at ${esc(host(s.url))} (new tab)">${ICON_EXT}</a></li>`;
+    const url = s.links[0][1];
+    return `<li class="src${feat ? " feat" : ""}"><span class="sid">${id}</span><div><p class="st">${esc(s.short)}</p><p class="sm">${esc(kindLabel[s.kind])} · ${esc(s.holding)}</p></div><a class="go" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${id} at ${esc(host(url))} (new tab)">${ICON_EXT}</a></li>`;
   };
   const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
-  const typeLabel = (t) => ({ "primary manuscript": "Primary manuscript", "primary document or period map": "Primary source", "retrospective historical map": "Retrospective map (1919)", "modern physical data": "Modern reference data" })[t] || t;
+  const kindLabel = { primary: "Primary source", later: "Later map", modern: "Modern data" };
+  const layerKind = { A: "Royal proclamation", B: "Peace treaty", C: "Congressional resolution", D: "Treaty cession", E: "Treaty tracts", F: "Speeches" };
   const back = (label = "Back to reading") => `<button type="button" class="crumb" data-back>${ICON_BACK}${esc(label)}</button>`;
   let history = [];
 
@@ -786,8 +788,8 @@
       return `
       <header class="ihead">
         <p class="eyebrow">Shared ground</p>
-        <h2>No historical layers shown</h2>
-        <p class="lede">Only the modern reference remains: Natural Earth lakes and rivers inside the study frame. Switch on any layer, or begin with one of the six readings.</p>
+        <h2>No layers shown</h2>
+        <p class="lede">Turn on a layer, or start with one of the six stacks printed on the atlas.</p>
       </header>
       <ul class="srcs">${srcRow("G1")}</ul>
       <div class="stackline">${COMBOS.map((c) => `<button type="button" class="lchip" data-goreading="${c.key}">${c.stack.join(" + ")}</button>`).join("")}</div>`;
@@ -795,20 +797,20 @@
       <header class="ihead">
         <p class="eyebrow">Your stack · ${act.join(" + ")}</p>
         <h2>${act.length === 1 ? esc(L[act[0]].title) : `${act.length} layers on one frame`}</h2>
-        <p class="lede">${act.length === 1 ? esc(L[act[0]].subtitle) : "This combination is not one of the six printed readings. Each layer keeps its own kind of evidence; overlap on the map does not make them the same kind of claim."}</p>
+        <p class="lede">${act.length === 1 ? esc(L[act[0]].lede) : "Click or tap the map to see which layers apply at a point."}</p>
       </header>
-      <ul class="hits">${act.map((id) => `<li><button type="button" class="hit" data-layerinfo="${id}" data-c="${id}"><span class="lt">${id}</span><span><span class="ht">${esc(L[id].title)}</span><br><span class="hk">${L[id].year} · ${esc(L[id].style.semantic)}</span></span>${ICON_CHEV}</button></li>`).join("")}</ul>
-      <p class="helper">Click or tap the map to see which records apply at a point.</p>`;
+      <ul class="hits">${act.map((id) => `<li><button type="button" class="hit" data-layerinfo="${id}" data-c="${id}"><span class="lt">${id}</span><span><span class="ht">${esc(L[id].title)}</span><br><span class="hk">${L[id].year} · ${layerKind[id]}</span></span>${ICON_CHEV}</button></li>`).join("")}</ul>
+`;
   }
 
   function legendFor(l) {
     const rows = {
-      A: [["area", "Hatched portion west of the line: restriction on colonial grants, within the study frame"], ["line", "Dashed line: schematic Proclamation segment"]],
-      B: [["area", "Hatched area: U.S. claim under Article II"], ["line", "Solid line with open circles: Mississippi and lake-route boundary"]],
-      C: [["area", "Vertical hatching: proposed central corridor"], ["line", "Dotted lines: proposed meridians and band lines"]],
-      D: [["area", "Cross-hatching: ceded claims east and south of the line"], ["line", "Line with ticks: general line; ticks face the ceded side"]],
-      E: [["pt", "Ring with centre point: Article III additional cession site"], ["pt", "Ring with X: Article IV exception (Vincennes)"]],
-      F: [["pt", "Larger punctuated ring: recorded meeting place, drawn around E’s Mackinac ring"]],
+      A: [["area", "Hatched: closed to colonial land grants"], ["line", "Dashed line: the Proclamation line, approximate"]],
+      B: [["area", "Hatched: the U.S. side of the 1783 border"], ["line", "Solid line: the border through the lakes and along the Mississippi"]],
+      C: [["area", "Vertical hatching: proposed states, central column"], ["line", "Dotted lines: proposed state lines"]],
+      D: [["area", "Cross-hatching: ceded east and south of the line"], ["line", "Ticked line: the treaty line; ticks face the ceded side"]],
+      E: [["pt", "Ring with dot: Article III tract"], ["pt", "Ring with X: Article IV exception (Vincennes)"]],
+      F: [["pt", "Large ring: Sargent’s speeches, 1796"]],
     }[l.id];
     return `<ul class="legend">${rows.map((r) => `<li>${swatch(l.id)}<span>${esc(r[1])}</span></li>`).join("")}</ul>`;
   }
@@ -818,13 +820,14 @@
     const pct = Math.round(state.layerFill[l.id] * 100);
     const feat = hit ? `<p class="note"><b>Selected on the map</b>${esc(hitLabel(hit))} — ${kindName[hit.kind].toLowerCase()} of layer ${l.id}.</p>` : "";
     const sites = l.sites.length && l.id === "E" ? `<div><dt>Places</dt><dd><ul class="sitelist">${l.sites.map((s, i) => `<li><button type="button" data-hit='${JSON.stringify({ layer: "E", kind: "site", index: i })}'><span>${esc(s.name)}</span><span class="art">Art. ${s.article}${s.article === "IV" ? " · exception" : ""}</span></button></li>`).join("")}</ul></dd></div>` : "";
-    const u1 = l.id === "F" ? `<div><dt>From the research record</dt><dd class="rich">${atlas.notes.u1.map((p) => `<p>${p}</p>`).join("")}</dd></div>` : "";
+    const u = atlas.notes.u1;
+    const u1 = l.id === "F" ? `<div><dt>The manuscript</dt><dd class="rich"><p>${esc(u.summary)}</p>${u.quotes.map(([who, q]) => `<blockquote class="quote"><p>“${esc(q)}”</p><footer>${esc(who)}</footer></blockquote>`).join("")}<p class="sm">${esc(u.transcribed)}</p></dd></div>` : "";
     return `
       ${history.length ? back("Back") : state.reading ? back() : ""}
       <header class="ihead">
         <p class="eyebrow" data-c="${l.id}">Layer ${l.id} · ${l.year}</p>
         <h2>${esc(l.title)}</h2>
-        <p class="lede">${esc(l.subtitle)}</p>
+        <p class="lede">${esc(l.lede)}</p>
       </header>
       ${feat}
       <div class="ctrlrow">
@@ -833,12 +836,11 @@
       </div>
       ${legendFor(l)}
       <dl class="qa">
-        <div><dt>What it records</dt><dd>${esc(l.meaning)}</dd></div>
-        <div><dt>Cartographic decision · research record</dt><dd class="rich"><p>${l.method.decision}</p></dd></div>
-        ${sites}
-        <div><dt>Limits</dt><dd><p class="note">${esc(l.limit)}</p></dd></div>
+        <div><dt>The record</dt><dd>${esc(l.meaning)}</dd></div>
         ${u1}
-        <div><dt>Evidence</dt><dd><ul class="srcs">${l.evidence.map((s) => srcRow(s, s === "U1")).join("")}</ul></dd></div>
+        ${sites}
+        <div><dt>On this map</dt><dd>${esc(l.drawn)}</dd></div>
+        <div><dt>Sources</dt><dd><ul class="srcs">${l.evidence.map((s) => srcRow(s, s === "U1")).join("")}</ul></dd></div>
       </dl>`;
   }
 
@@ -848,28 +850,18 @@
     const [lon, lat] = s.lonlat;
     const coord = `${lat.toFixed(2)}°N, ${Math.abs(lon).toFixed(2)}°W`;
     const both = s.name === "Mackinac" ? (hit.layer === "E" ? { layer: "F", kind: "site", index: 0 } : { layer: "E", kind: "site", index: L.E.sites.findIndex((x) => x.name === "Mackinac") }) : null;
-    let what, src;
-    if (hit.layer === "E") {
-      what = s.article === "IV"
-        ? "Greenville Treaty, Article IV: Vincennes is treated as an exception to the United States’ relinquishment, a different term from the Article III cession sites."
-        : "Greenville Treaty, Article III: one of the selected additional cession sites named beyond the general line.";
-      src = ["P4"];
-    } else {
-      what = "Probable site of Winthrop Sargent’s speeches to Anishinaabe (“Chipwas”) and Odawa (“Ottowas”) leaders, 6–7 September 1796, after the Greenville treaty.";
-      src = ["U1"];
-    }
+    const src = hit.layer === "E" ? ["P4"] : ["U1"];
     return `
       ${history.length ? back("Back") : ""}
       <header class="ihead">
-        <p class="eyebrow" data-c="${hit.layer}">Layer ${hit.layer} · ${l.year} · named place</p>
+        <p class="eyebrow" data-c="${hit.layer}">Layer ${hit.layer} · ${l.year}</p>
         <h2>${esc(s.name)}</h2>
         <p class="coord">${coord}</p>
       </header>
       <dl class="qa">
-        <div><dt>In this layer</dt><dd>${esc(what)}</dd></div>
-        <div><dt>Limits</dt><dd><p class="note">${esc(l.limit)}</p></dd></div>
+        <div><dt>${hit.layer === "E" ? "In the treaty" : "In the record"}</dt><dd>${esc(s.note)}</dd></div>
         ${both && state.active.has(both.layer) ? `<div><dt>Same coordinates</dt><dd><ul class="hits"><li><button type="button" class="hit" data-hit='${JSON.stringify(both)}' data-c="${both.layer}"><span class="lt">${both.layer}</span><span><span class="ht">${esc(hitLabel(both))}</span><br><span class="hk">${esc(hitKind(both))}</span></span>${ICON_CHEV}</button></li></ul></dd></div>` : ""}
-        <div><dt>Evidence</dt><dd><ul class="srcs">${src.map((x) => srcRow(x, x === "U1")).join("")}</ul></dd></div>
+        <div><dt>Sources</dt><dd><ul class="srcs">${src.map((x) => srcRow(x, x === "U1")).join("")}</ul></dd></div>
       </dl>
       ${lchip(hit.layer)}`;
   }
@@ -881,19 +873,17 @@
       ${state.reading ? back() : ""}
       <header class="ihead">
         <p class="eyebrow">At this point</p>
-        <h2>No record in the shown layers</h2>
+        <h2>No layer drawn here</h2>
         <p class="coord">${coord}</p>
-      </header>
-      <p class="note"><b>Read with care</b>Blank space on this map does not mean the land was uninhabited or unclaimed. It means none of the switched-on sources is drawn here.</p>`;
+      </header>`;
     return `
       ${state.reading ? back() : ""}
       <header class="ihead">
         <p class="eyebrow">At this point · ${p.hits.length} records</p>
-        <h2>Several layers meet here</h2>
+        <h2>${p.hits.length} layers meet here</h2>
         <p class="coord">${coord}</p>
       </header>
-      <ul class="hits">${p.hits.map((o) => `<li><button type="button" class="hit" data-hit='${JSON.stringify(o)}' data-c="${o.layer}"><span class="lt">${o.layer}</span><span><span class="ht">${esc(hitLabel(o))}</span><br><span class="hk">${esc(kindName[o.kind])} · ${esc(hitKind(o))}</span></span>${ICON_CHEV}</button></li>`).join("")}</ul>
-      <p class="helper">Each layer is a different kind of evidence. Choose one to read its source and limits.</p>`;
+      <ul class="hits">${p.hits.map((o) => `<li><button type="button" class="hit" data-hit='${JSON.stringify(o)}' data-c="${o.layer}"><span class="lt">${o.layer}</span><span><span class="ht">${esc(hitLabel(o))}</span><br><span class="hk">${esc(kindName[o.kind])} · ${esc(hitKind(o))}</span></span>${ICON_CHEV}</button></li>`).join("")}</ul>`;
   }
 
   // ------------------------------------------------------------------ focus map (desktop: hide the reading panel)
@@ -920,36 +910,23 @@
   const DL = (path, label, meta) => `<a class="pill" href="${path}" download>${esc(label)} <span class="unit">${esc(meta)}</span></a>`;
   $("#about-body").append(h(`
     <section class="prose">
-      <p><strong>Whose Land? Layers of Power in Early North America</strong> is a graphic history project for UCSB HIST 17A, <em>North America Before 1800</em>. It looks at the Great Lakes and Ohio Country between 1763 and 1796.</p>
-      <p>The printed atlas is a set of six map cards, A–F, drawn on one shared frame so they can be laid over each other. Each card records a different kind of power: a colonial restriction, an interstate treaty claim, a conditional plan for states, a negotiated cession, places named in a treaty, and a recorded diplomatic meeting.</p>
+      <p><strong>Whose Land? Layers of Power in Early North America</strong> is a graphic history project for UCSB HIST 17A. It follows the Great Lakes and Ohio Country from the Royal Proclamation of 1763 to Winthrop Sargent’s speeches at Mackinac in 1796.</p>
+      <p>The printed atlas has six map cards, A–F, drawn on one frame so they can be stacked. Each records a different act: a British restriction, a peace-treaty border, a plan for new states, a treaty cession, places named in that treaty, and a meeting after it.</p>
     </section>
     <section class="prose">
-      <h3>Why a digital edition</h3>
-      <p>Paper cards stack opaquely: the upper card hides what lies beneath, and the printed cover can suggest only six stacks. This edition uses the same coordinates and the same frame, but draws every layer with transparency, so any combination can be read at once. Point symbols that share a location — E and F at Mackinac — are drawn as concentric marks instead of being moved apart.</p>
+      <h3>On screen</h3>
+      <p>Here every card is drawn transparent, so any combination can be read at once. Start with one of the six stacks printed on the cover, or turn layers on yourself, and click the map to see which layers apply at a point.</p>
     </section>
     <section class="prose">
-      <h3>How to read it</h3>
-      <ul>
-        <li>Start with a <strong>reading</strong>: the six stacks from the printed cover, each with a question, an observation, an interpretation and its sources.</li>
-        <li>Switch <strong>layers</strong> on and off freely. Click or tap the map to see which records apply at a point.</li>
-        <li>Lines drawn on the map are documented or schematic boundaries. Hatched edges with no line are where the study frame cuts a larger area.</li>
-        <li>Point symbols mark places, not the size of any parcel. Blank space does not mean uninhabited land.</li>
-      </ul>
-    </section>
-    <section class="prose">
-      <h3>Print edition</h3>
-      <p>The paper atlas: cover with the six stacks, the shared base map, and cards A–F (8 pages, letter landscape).</p>
+      <h3>Print atlas</h3>
+      <p>Cover with the six stacks, the base map, and cards A–F (8 pages, letter landscape).</p>
       <div class="downloads">${DL("print/Whose_Land_Print_Atlas.pdf", "Print atlas", "PDF · 193 KB")}</div>
-    </section>
-    <section class="prose">
-      <h3>This site</h3>
-      <p>A static page with no accounts, cookies or tracking. Modern lakes and rivers come from Natural Earth; all historical drawing comes from the project’s own research data, listed under Sources &amp; method.</p>
     </section>`));
 
   const groups = [
-    ["primary", "Primary sources", "Documents and maps from the period. Links open the holding institution’s record.", ["U1", "P1", "P2", "P3", "P4"]],
-    ["retro", "Retrospective map", "A later historian’s map, used as an interpretive aid and checked against the 1795 treaty text.", ["P5"]],
-    ["modern", "Modern reference data", "Physical geography for orientation only; not a period survey.", ["G1"]],
+    ["primary", "Primary sources", ["U1", "P6", "P1", "P2", "P3", "P4"]],
+    ["later", "Later map", ["P5"]],
+    ["modern", "Modern data", ["G1"]],
   ];
   const layerTag = (id) => (id === "base" ? `<span class="lchip">Base map</span>` : lchip(id, "span"));
   const scard = (id) => {
@@ -959,35 +936,23 @@
       <article class="scard${feat ? " feat" : ""}" id="src-${id}">
         <span class="sid">${id}</span>
         <div class="body">
-          <p class="type">${esc(typeLabel(s.record_type))}${feat ? " · UCSB Library access" : ""}</p>
-          <h4>${esc(s.title)}</h4>
-          <dl>
-            <dt>Author</dt><dd>${esc(s.author)}</dd>
-            <dt>Date</dt><dd>${esc(s.date)}</dd>
-            <dt>${s.holding ? "Holding" : "Archive"}</dt><dd>${esc(s.holding || s.archive)}</dd>
-            ${s.holding && s.archive !== s.holding ? `<dt>Catalogue</dt><dd>${esc(s.archive)}</dd>` : ""}
-          </dl>
+          <p class="type">${esc(kindLabel[s.kind])}${s.kind === "modern" ? "" : ` · ${esc(s.date)}`}${feat ? " · UCSB Library" : ""}</p>
+          <p class="cite">${s.cite}</p>
+          ${s.note ? `<p class="snote">${esc(s.note)}</p>` : ""}
+          ${feat ? `<p class="snote">Read through the UCSB Library’s subscription to Adam Matthew Digital. The Newberry Library also publishes the page images openly; quotations on this site are transcribed from them.</p>` : ""}
           <div class="used">${s.layers.map(layerTag).join("")}</div>
-          <a class="open" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Open record at ${esc(host(s.url))} ${ICON_EXT}</a>
-          ${feat ? `<p class="access"><strong>Access route.</strong> ${esc(s.access_route)}. Reading the manuscript requires a UCSB login; this site reproduces no images or transcriptions from it.</p>` : ""}
-          ${id === "P5" ? `<p class="access">Drawn in 1919, not in 1795. Used to check landmark positions; Kent’s own prose is not adopted.</p>` : ""}
+          <p class="links">${s.links.map(([t, u]) => `<a class="open" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)} ${ICON_EXT}</a>`).join("")}</p>
         </div>
       </article>`;
   };
-  const srcNav = [["primary", "Primary"], ["retro", "Retrospective"], ["modern", "Modern data"], ["method", "Method"], ["limits", "Limits"], ["data", "Data"]];
+  const srcNav = [["primary", "Primary sources"], ["later", "Later map"], ["modern", "Modern data"], ["map", "About the map"], ["data", "Data"]];
   $("#sources-nav").append(h(srcNav.map(([id, t]) => `<a href="#sec-${id}" data-jump="${id}">${t}</a>`).join("")));
   $("#sources-nav").addEventListener("click", (e) => { const a = e.target.closest("[data-jump]"); if (!a) return; e.preventDefault(); jump(a.dataset.jump); });
   $("#sources-body").append(h(`
-    ${groups.map(([id, t, d, ids]) => `<section id="sec-${id}"><h3>${t}</h3><p class="helper">${d}</p>${ids.map(scard).join("")}</section>`).join("")}
-    <section id="sec-method">
-      <h3>This project’s reconstruction</h3>
-      <p class="helper">The map layers are drawings made for this atlas from the sources above. They are interpretations, not copies of period maps. ${esc(atlas.projection.text)}; extent 93–75°W, 37.5–48.4°N; every layer shares one frame and one transform.</p>
-      <p class="helper">Card-by-card decisions from the research record, written for the printed cards; the web layers use the same geometry.</p><div class="mtable">${LAYERS.map((l) => `<div class="mrow"><span class="sid${l.id === "E" ? " e" : ""}" data-c="${l.id}">${l.id}</span><p><strong>${l.year} · ${esc(l.title)}.</strong> ${l.method.decision}</p><p class="ev">Evidence: ${l.method.evidence}</p></div>`).join("")}</div>
-      <p class="helper after">${atlas.notes.g1}</p>
-    </section>
-    <section id="sec-limits" class="prose">
-      <h3>Interpretation and limits</h3>
-      ${atlas.notes.limits.map((p) => `<p>${p}</p>`).join("")}
+    ${groups.map(([id, t, ids]) => `<section id="sec-${id}"><h3>${t}</h3>${ids.map(scard).join("")}</section>`).join("")}
+    <section id="sec-map" class="prose">
+      <h3>About the map</h3>
+      <p>The six layers were drawn for this atlas from the sources above and share one frame: an equirectangular projection with standard parallel 42.5°N, covering 93–75°W and 37.5–48.4°N. Lines follow the landmarks and courses each source names; where the text gives no course between two landmarks, the line between them is approximate. Where a shaded area meets the edge of the frame without a drawn line, that edge is the frame, not a border. Point symbols mark places, not the size of a tract. Lakes and rivers are modern, from Natural Earth.</p>
     </section>
     <section id="sec-data" class="prose">
       <h3>Map data</h3>

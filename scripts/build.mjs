@@ -5,6 +5,10 @@
 // printed SVG drawings, and writes ../docs/atlas.json for the website.
 //
 // Historical geometry is never edited here: only projected and rounded to 0.01 pt.
+//
+// ../data is the print-time archive (checked against manifest.json) and is not edited.
+// The web edition's wording and citations live in ../content/web.json and are merged
+// over it below; card letters, titles, printed subtitles and stack titles stay as printed.
 
 import { readFileSync, writeFileSync, copyFileSync, mkdirSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -79,32 +83,7 @@ const layersMeta = readJSON("layers.json");
 const combos = readJSON("combinations.json");
 const sources = readJSON("sources.json");
 const notesMd = readFileSync(data("Research_Notes.md"), "utf8");
-
-// Minimal, closed-vocabulary markdown → HTML for our own research text.
-const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const md = (s) =>
-  esc(s.trim())
-    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
-    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-    .replace(/(^|[\s(“])\*([^*]+)\*/g, "$1<em>$2</em>")
-    .replace(/(^|\s)(https?:\/\/[^\s<]+[^\s<.,;)])/g, '$1<a href="$2" target="_blank" rel="noopener noreferrer">$2</a>');
-
-// Card rows of the research table.
-const method = {};
-for (const line of notesMd.split("\n")) {
-  const m = line.match(/^\|\s*([A-F])\s*\|(.*)\|(.*)\|\s*$/);
-  if (m) method[m[1]] = { evidence: md(m[2]), decision: md(m[3]) };
-}
-const section = (title) => {
-  const i = notesMd.indexOf(title);
-  const rest = notesMd.slice(i + title.length);
-  const j = rest.search(/\n## /);
-  return (j < 0 ? rest : rest.slice(0, j)).trim();
-};
-const u1Section = section("## UCSB-accessed primary source");
-const limitsSection = section("## Interpretation and limits");
-const g1Para = notesMd.split("\n").find((l) => l.startsWith("**G1."));
-const paras = (s) => s.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean).map(md);
+const web = JSON.parse(readFileSync(join(root, "content", "web.json"), "utf8"));
 
 const layers = layersMeta.map((L) => {
   const feats = hist.features.filter((f) => f.properties.layer_id === L.id);
@@ -122,7 +101,9 @@ const layers = layersMeta.map((L) => {
       boundaries.push({ d: ringPath(g.coordinates, false), pts: g.coordinates.map(pt) });
     } else if (p.feature_kind === "documented_place") {
       const [x, y] = pt(g.coordinates);
-      sites.push({ name: p.name, x, y, lonlat: g.coordinates, article: p.treaty_article || null, role: p.record_role || null });
+      const note = web.sites[L.id === "F" ? "F" : p.name];
+      if (!note) throw new Error(`no web text for site ${p.name}`);
+      sites.push({ name: p.name, x, y, lonlat: g.coordinates, article: p.treaty_article || null, note });
     }
   }
   // GeoJSON properties and layers.json must agree; the site shows one text.
@@ -130,16 +111,18 @@ const layers = layersMeta.map((L) => {
     if (props[a] !== L[b]) throw new Error(`text mismatch ${L.id}.${a}`);
   }
   if (props.uncertainty !== L.interpretive_limit) throw new Error(`limit mismatch ${L.id}`);
+  const w = web.layers[L.id];
+  if (!w || !w.lede || !w.meaning || !w.drawn) throw new Error(`no web text for layer ${L.id}`);
   return {
     id: L.id,
     year: L.year,
     title: L.title,
-    subtitle: L.subtitle,
-    meaning: L.historical_meaning,
-    limit: L.interpretive_limit,
-    evidence: L.evidence_ids,
+    subtitle: L.subtitle, // as printed on the card
+    lede: w.lede,
+    meaning: w.meaning,
+    drawn: w.drawn,
+    evidence: w.evidence || L.evidence_ids,
     style: L.monochrome_style,
-    method: method[L.id],
     regions,
     boundaries,
     sites,
@@ -158,14 +141,19 @@ const printed = {
 const combinations = combos.map((c) => {
   const key = c.stack.join("+");
   if (!printed[key]) throw new Error(`no printed title for ${key}`);
-  return { key, stack: c.stack, title: printed[key][0], notice: printed[key][1], question: c.question, observation: c.observation, interpretation: c.interpretation, sources: c.source_ids };
+  const w = web.combinations[key];
+  if (!w) throw new Error(`no web text for ${key}`);
+  return { key, stack: c.stack, title: printed[key][0], notice: printed[key][1], question: w.question, observation: w.observation, interpretation: w.interpretation, sources: w.sources || c.source_ids };
 });
 
 // Which layers each source supports.
 const usedBy = {};
 for (const L of layers) for (const s of L.evidence) (usedBy[s] ||= []).push(L.id);
 usedBy.G1 = ["base"];
-const sourceList = Object.entries(sources).map(([id, s]) => ({ id, ...s, layers: usedBy[id] || [] }));
+for (const id of Object.keys(sources)) if (!web.sources[id]) throw new Error(`source ${id} has no web citation`);
+const sourceList = Object.entries(web.sources).map(([id, s]) => ({ id, ...s, layers: usedBy[id] || [] }));
+const known = new Set(sourceList.map((s) => s.id));
+for (const id of [...layers.flatMap((l) => l.evidence), ...combinations.flatMap((c) => c.sources)]) if (!known.has(id)) throw new Error(`unknown source ${id}`);
 
 const atlas = {
   title: "Whose Land?",
@@ -181,9 +169,7 @@ const atlas = {
   layers,
   combinations,
   sources: sourceList,
-  // The second limits paragraph also records print production (cut masks, hand cutting);
-  // the web edition keeps its first sentence, which states the shared projection and frame.
-  notes: { u1: paras(u1Section), limits: paras(limitsSection).map((p, i) => (i === 0 ? p : p.split(/(?<=\.)\s+/)[0])), g1: g1Para ? md(g1Para) : "" },
+  notes: { u1: web.u1 },
   readme: readFileSync(data("README.md"), "utf8"),
 };
 

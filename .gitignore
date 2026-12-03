@@ -3,3 +3,8 @@ screenshots/_raw/
 *.log
 .DS_Store
 Thumbs.db
+
+# 本地研究记录与临时导出，不公开
+研究记录/
+_copy_dump.txt
+_print_text.txt
