@@ -1,10 +1,12 @@
 /*
   Whose Land? — digital atlas
-  Visual language inherited from Libevra (index.css + S19 "A · Soft Surface"):
-  ink-tinted shadows in five elevation steps, 20px group radius, 14px field radius,
-  24px sheet radius, the green-grey neutral palette, system type roles and
-  220–260ms state transitions. Brand green is kept for controls and selection;
-  the map's own colours belong to the six historical layers.
+  Visual language inherited from Libevra (index.css + S19): ink-tinted shadows in
+  five elevation steps, 20px group radius, 14px field radius, 24px sheet radius,
+  the green-grey neutral palette, system type roles and 220–260ms state
+  transitions. Brand green is kept for controls and selection; the map's own
+  colours belong to the six historical layers.
+  Default material: S19 "B2 · Layered Glass" (see the B2 section near the end).
+  The map sheet itself stays opaque paper; only the chrome around it is glass.
 */
 
 :root {
@@ -671,6 +673,135 @@ button.lchip:hover { background: var(--surface); box-shadow: var(--elev-1-tight)
   .sheet-body { padding: 4px 16px calc(24px + env(safe-area-inset-bottom)); }
   .sheet-nav { padding: 8px 12px; }
   .scard, .mrow { grid-template-columns: 34px 1fr; padding: 14px; gap: 4px 10px; }
+}
+
+/* ================= B2 · Layered Glass (default material) =================
+   Ported from Libevra index.css `html:root[data-visual-style="b2"]` (balanced
+   preset: blur 9.1px, white rim + hairline + soft ink shadow) and the light
+   wallpaper recipe in s19/wallpaper.css (spread 1.9 × .82). Tuned for a reading
+   site, accessibility first: the wallpaper is at 55% strength (Libevra 85%),
+   glass fills are thicker (content .42, chrome .5, reading panel .55) and grey
+   text is one step darker, so every text colour measures ≥ 4.5:1 against the
+   actual pixels behind it. Layer colours used as text are darkened slightly;
+   on the map they are unchanged. The map paper itself is never translucent. */
+:root {
+  --wp-spread: 1.558;
+  --wp-strength: 55%;
+  --wp-base: color-mix(in srgb, var(--brand) 3%, #fafcfb);
+  --wp-primary: color-mix(in srgb, var(--brand) 62%, #fff);
+  --wp-warm: color-mix(in srgb, var(--brand) 8%, #f2c7a1);
+  --wp-cool: color-mix(in srgb, var(--brand) 12%, #b4cde4);
+  --wp-highlight: color-mix(in srgb, #fff var(--wp-strength), transparent);
+  --wp-main: color-mix(in srgb, var(--wp-primary) var(--wp-strength), transparent);
+  --wp-warm-l: color-mix(in srgb, var(--wp-warm) var(--wp-strength), transparent);
+  --wp-cool-l: color-mix(in srgb, var(--wp-cool) var(--wp-strength), transparent);
+  --wp-edge-top: color-mix(in srgb, var(--wp-primary) calc(var(--wp-strength) * .12), var(--wp-base));
+  --wp-edge-bottom: color-mix(in srgb, var(--wp-cool) calc(var(--wp-strength) * .38), var(--wp-base));
+  --wallpaper:
+    linear-gradient(to bottom, var(--wp-edge-top), transparent 7%, transparent 92%, var(--wp-edge-bottom)),
+    radial-gradient(ellipse calc(10% * var(--wp-spread)) calc(6% * var(--wp-spread)) at 75% 17%, var(--wp-highlight), transparent),
+    radial-gradient(ellipse calc(38% * var(--wp-spread)) calc(22% * var(--wp-spread)) at 83% 21%, var(--wp-main) 12%, transparent 100%),
+    radial-gradient(ellipse calc(24% * var(--wp-spread)) calc(14% * var(--wp-spread)) at 12% 85%, var(--wp-main), transparent),
+    radial-gradient(ellipse calc(38% * var(--wp-spread)) calc(18% * var(--wp-spread)) at 10% 30%, var(--wp-warm-l) 12%, transparent 100%),
+    radial-gradient(ellipse calc(50% * var(--wp-spread)) calc(29% * var(--wp-spread)) at 90% 92%, var(--wp-cool-l) 12%, transparent 100%),
+    var(--wp-base);
+
+  --glass-rgb: 250 251 249;
+  --content-fill: .42;
+  --chrome-fill: .5;
+  --reading-fill: .55;
+  --muted: #53655d;
+  --brand-dark: #376a52;
+  --glass-blur: 9.1px;
+  --glass-filter: blur(var(--glass-blur)) saturate(1.5);
+  --tool-filter: blur(calc(var(--glass-blur) * .6)) saturate(1.6);
+  --glass-card: linear-gradient(160deg, rgb(255 255 255 / calc(.12 * var(--content-fill))), transparent 38%), rgb(var(--glass-rgb) / var(--content-fill));
+  --glass-reading: linear-gradient(160deg, rgb(255 255 255 / calc(.12 * var(--content-fill))), transparent 38%), rgb(var(--glass-rgb) / var(--reading-fill));
+  --glass-card-sh: inset 0 1px 0 #fff, inset 0 0 0 .5px rgb(255 255 255 / .48), 0 0 0 .5px rgb(40 52 46 / .07), 0 12px 28px -20px rgb(40 52 46 / .34);
+  --glass-tool: rgb(var(--glass-rgb) / var(--chrome-fill));
+  --glass-tool-sh: inset 0 1px 0 #fff, inset 0 0 0 .5px rgb(255 255 255 / .55), 0 0 0 .5px rgb(40 52 46 / .07), 0 6px 16px -8px rgb(40 52 46 / .24);
+  --glass-pill: linear-gradient(180deg, rgb(255 255 255 / .92), rgb(255 255 255 / .72));
+  --glass-pill-sh: inset 0 1px 0 #fff, 0 0 0 .5px rgb(40 52 46 / .08), 0 3px 9px -3px rgb(40 52 46 / .22);
+  --glass-tile: rgb(255 255 255 / .5);
+  --glass-sheet: linear-gradient(180deg, rgb(251 252 250 / .96), rgb(248 249 247 / .93));
+  --glass-sheet-sh: inset 0 1px 0 #fff, 0 0 0 .5px rgb(40 52 46 / .08), 0 24px 52px -24px rgb(40 52 46 / .4);
+  --overlay: rgb(36 44 40 / .32);
+}
+html { background: var(--wp-edge-top) linear-gradient(var(--wp-edge-top), var(--wp-edge-bottom)) fixed; }
+/* body must stay transparent: the fixed ::before paints beneath it (Libevra wallpaper.css note). */
+body { background: transparent; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--wallpaper); }
+
+.card, .inspector {
+  background: var(--glass-card);
+  box-shadow: var(--glass-card-sh);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+}
+.inspector { background: var(--glass-reading); --canvas: var(--glass-tile); }
+.mapcard {
+  background: var(--glass-card);
+  box-shadow: var(--glass-card-sh);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+}
+.mapcard:has(.map:focus-visible) { box-shadow: var(--glass-card-sh), inset 0 0 0 2px var(--brand-dark); }
+.tools {
+  background: var(--glass-tool);
+  box-shadow: var(--glass-tool-sh);
+  -webkit-backdrop-filter: var(--tool-filter);
+  backdrop-filter: var(--tool-filter);
+  --canvas: rgb(var(--ink-rgb) / .04);
+}
+.tool:hover { background: rgb(255 255 255 / .55); }
+.tip {
+  background: rgb(var(--glass-rgb) / .86);
+  box-shadow: var(--glass-tool-sh), 0 14px 28px -12px rgb(40 52 46 / .3);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+}
+.textbtn:hover, .gact button:hover, .info:hover { background: rgb(255 255 255 / .6); box-shadow: var(--glass-pill-sh); }
+.row[aria-pressed="true"], .row.is-current, .lrow[aria-pressed="true"] { background: color-mix(in srgb, var(--brand-soft) 78%, transparent); box-shadow: inset 0 1px 0 rgb(255 255 255 / .7); }
+.row:hover { background: rgb(255 255 255 / .45); }
+.pill { background: var(--glass-pill); box-shadow: var(--glass-pill-sh); }
+.lrow .yr b, .tip .lt, .hit .lt { color: color-mix(in srgb, var(--c) 78%, #000); }
+input[type="range"]::-webkit-slider-runnable-track { background: linear-gradient(to right, var(--brand) 0 var(--v, 66%), rgb(var(--ink-rgb) / .12) var(--v, 66%)); }
+input[type="range"]::-moz-range-track { background: rgb(var(--ink-rgb) / .12); }
+.sheet {
+  background: var(--glass-sheet);
+  box-shadow: var(--glass-sheet-sh);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  --canvas: rgb(var(--ink-rgb) / .045);
+  --surface: rgb(255 255 255 / .75);
+}
+.sheet::backdrop { -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+
+@media (max-width: 759px) {
+  .stage {
+    background: rgb(var(--glass-rgb) / .72);
+    -webkit-backdrop-filter: blur(14px) saturate(1.5);
+    backdrop-filter: blur(14px) saturate(1.5);
+    box-shadow: inset 0 -1px 0 rgb(255 255 255 / .6), inset 0 -1.5px 0 rgb(40 52 46 / .07);
+  }
+  .chip { background: rgb(var(--glass-rgb) / .62); box-shadow: var(--glass-tool-sh); }
+  .chip[aria-pressed="true"] { background: var(--glass-pill); box-shadow: var(--glass-pill-sh), inset 0 0 0 1px color-mix(in srgb, var(--c) 45%, transparent); }
+  .tabs { background: rgb(110 108 96 / .08); box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .55); }
+  .tabs button[aria-selected="true"] { background: var(--glass-pill); box-shadow: var(--glass-pill-sh); }
+  .sheet, .sheet.wide { box-shadow: var(--glass-sheet-sh); }
+}
+
+/* Where the reader asks for less transparency or more contrast, or the
+   browser cannot blur, the same surfaces become solid. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root { --content-fill: .94; --chrome-fill: .96; --reading-fill: .96; --glass-tile: #f2f4f2; }
+  .tip { background: #fafbf9; }
+}
+@media (max-width: 759px) and (prefers-reduced-transparency: reduce), (max-width: 759px) and (prefers-contrast: more) {
+  .stage { background: #f2f4f2; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --content-fill: .9; --chrome-fill: .92; }
 }
 
 @media (prefers-reduced-motion: reduce) {
